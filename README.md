@@ -1,1 +1,170 @@
-# LEAPHILE
+# LEAPHILE Ultimate — Plant Intelligence Platform
+
+Professional agricultural AI screening platform for leaf-level disease, pest and nutrient symptom detection.
+
+**Version 3.0 (Ultimate)** — built on your V2 foundation with Smart Agricultural Recommendations, Fertilizer Guide, dark/light mode, expanded Disease Centre, and preserved model/database compatibility.
+
+---
+
+## Important before you start
+
+1. **Backup** your current folder (models + `scans.db`).
+2. This package does **not** include your trained models or database.
+3. Copy your existing folders into place:
+   - `models/beans/` → `model.json`, `metadata.json`, `weights.bin`
+   - `models/cassava/` → same three files
+   - Optional: `models/maize/` when you train a maize model
+4. If you already have `scans.db`, place it in the project root. The app upgrades the schema safely and keeps your history.
+
+---
+
+## Folder structure
+
+```
+LEAPHILE-Ultimate/
+├── main.py                 # FastAPI server + API
+├── database.py             # SQLite schema, safe upgrades, profiles
+├── recommendations.py      # Smart recommendation engine
+├── requirements.txt
+├── START.bat               # Windows one-click start
+├── README.md
+├── scans.db                # created/upgraded automatically
+├── backups/                # automatic DB backups on upgrade
+├── data/
+│   ├── disease_profiles.json
+│   ├── fertilizer_guide.json
+│   └── recommendation_rules.json
+├── models/
+│   ├── beans/              # YOUR trained model files
+│   ├── cassava/
+│   └── maize/              # optional, for later
+└── static/
+    ├── index.html
+    ├── style.css
+    ├── app.js
+    ├── ai.js
+    ├── field.js
+    └── disease-centre.js
+```
+
+---
+
+## Install and run
+
+### Windows (recommended)
+
+Double-click **START.bat**, or in a terminal:
+
+```bat
+cd path\to\LEAPHILE-Ultimate
+py -m pip install -r requirements.txt
+py -m uvicorn main:app --reload
+```
+
+Open **http://127.0.0.1:8000** in Chrome or Edge. Press Ctrl+F5 once after updates.
+
+### Requirements
+
+- Python 3.10+
+- Internet on first load (TensorFlow.js + Teachable Machine from CDN)
+- Your trained Teachable Machine image models in `models/<crop>/`
+
+---
+
+## What’s new in Ultimate
+
+### Smart Agricultural Recommendations
+After every scan you get structured cards:
+
+- 🌱 Fertilizer guidance (candidates + disclaimers — **no invented rates**)
+- 💧 Water management
+- 🦠 Disease management
+- 🐛 Pest management
+- 🌾 Soil improvement
+- 📅 Farming schedule
+- ⚠️ Warnings
+- 📋 Next steps
+
+Recommendations are saved with each scan and included in field report CSV exports.
+
+### Fertilizer Guide
+Dedicated page with organic and mineral options, nutrients, timing, methods, safety, and RWF cost notes.  
+**Never applies quantities.** Always asks for soil tests and local advice (RAB, extension officers).
+
+### Disease Centre
+Expanded profiles for Beans, Cassava and starter Maize entries (healthy, major diseases, pests, nutrient symptoms).
+
+### Design
+- Premium green agricultural branding
+- Dark / light mode (toggle in top bar)
+- Responsive sidebar layout
+- Recommendation cards and clearer statistics
+
+### Backend
+- Recommendations stored on scans and field reports
+- Fertilizer API
+- Safe SQLite column upgrades (your old history is kept)
+- Model loading unchanged: never overwrites model files, never invents predictions
+
+---
+
+## Testing checklist
+
+1. **Settings** — Beans/Cassava show Ready; Load and test models succeeds.
+2. **AI Scanner** — analyze a known leaf for each available crop; check recommendation cards.
+3. **Live Webcam** — Start → Allow → Capture → Stop (camera light off).
+4. **Field Scanner** — name field, add several leaves, Analyze all, Save; export CSV.
+5. **Disease Centre** — search and open profiles.
+6. **Fertilizer Guide** — open entries; confirm disclaimer about quantities.
+7. **Scan History** — search, filter, view, delete.
+8. **Theme** — toggle dark/light; persists after refresh.
+9. **Restart server** — history and reports still present.
+
+**Accuracy:** Test with leaves not used in training. Models always pick a class — never treat a single result as a confirmed diagnosis.
+
+---
+
+## Safety and agronomy principles
+
+- AI results are a **screening aid**, not a laboratory diagnosis.
+- Field scanner results describe **sampled leaves only**, not the whole field.
+- Fertilizer **quantities are never prescribed**. Soil test + crop stage + local RAB/extension advice are required.
+- Infectious disease and pest damage are distinguished from possible nutrient issues when possible.
+- Contact a qualified agricultural specialist before pesticides or major fertility changes.
+
+Sources referenced in content include Rwanda Agriculture and Animal Resources Development Board (RAB), FAO, CGIAR centres (IITA, CIMMYT, CIAT) and standard extension literature.
+
+---
+
+## Adding a new crop model
+
+1. Train an image model in Google Teachable Machine (or compatible export).
+2. Export the TensorFlow.js model.
+3. Place files in `models/<crop-key>/`:
+   - `model.json`
+   - `metadata.json`
+   - `weights.bin` (or paths listed in the manifest)
+4. Restart the server (or refresh crops). The crop appears automatically when the model is valid.
+5. Optionally add disease profiles in `data/disease_profiles.json` and rules in `data/recommendation_rules.json`.
+
+Never put model files inside a nested double folder (e.g. `models/beans/beans/`).
+
+---
+
+## Troubleshooting
+
+| Problem | What to do |
+|--------|------------|
+| No module named fastapi | `py -m pip install -r requirements.txt` |
+| Port 8000 in use | Close other terminal or use `--port 8001` |
+| No trained model found | Check `models/beans/model.json` etc. |
+| AI library could not be downloaded | Check internet / ad blocker (cdn.jsdelivr.net, unpkg.com) |
+| Camera blocked | Address-bar camera icon → Allow; Windows Privacy → Camera |
+| Old design still shows | Ctrl+F5 |
+| Database error | Check terminal; previous DB may be in `backups/` |
+
+---
+
+## Disclaimer
+
+LEAPHILE is a decision-support screening tool for farmers, students and extension workers. It does not replace professional diagnosis, soil laboratory analysis or official pesticide recommendations. Always confirm important decisions with qualified agricultural specialists in your area.

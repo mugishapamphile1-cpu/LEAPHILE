@@ -1,0 +1,888 @@
+{
+  "profiles": [
+    {
+      "crop": "beans",
+      "slug": "healthy",
+      "name": "Healthy Beans",
+      "category": "healthy",
+      "scientific_name": "Phaseolus vulgaris",
+      "match_names": [
+        "healthy",
+        "healthy beans",
+        "healthy bean",
+        "healthy leaf"
+      ],
+      "summary": "The model found the leaf closest to its healthy examples. This does not rule out disease elsewhere on the plant or field.",
+      "symptoms": [
+        "Even leaf colour without mosaic patterns",
+        "No rust pustules or angular spots"
+      ],
+      "causes": "Not a disease.",
+      "transmission": "Not applicable.",
+      "prevention": [
+        "Use certified, disease-free seed",
+        "Rotate beans with other crops",
+        "Inspect plants regularly, including leaf undersides"
+      ],
+      "management": [
+        "Keep monitoring",
+        "Scan more leaves from different plants, especially if anything looks unusual"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Bean angular leaf spot",
+          "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/bean_angular_leaf_spot_216.pdf"
+        },
+        {
+          "title": "Univ. of Nebraska-Lincoln - Rust of dry bean (G1766)",
+          "url": "https://extensionpubs.unl.edu/publication/g1766/html/view"
+        }
+      ]
+    },
+    {
+      "crop": "beans",
+      "slug": "mosaic",
+      "name": "Mosaic Symptoms (Bean Common Mosaic)",
+      "category": "disease",
+      "scientific_name": "Bean common mosaic virus (BCMV); Bean common mosaic necrosis virus (BCMNV)",
+      "match_names": [
+        "mosaic",
+        "mosaic symptoms",
+        "common mosaic",
+        "bean common mosaic",
+        "mosaic virus",
+        "bean common mosaic virus"
+      ],
+      "summary": "Viral mosaic symptoms. Several viruses can cause similar patterns, so a laboratory test is needed to identify which one.",
+      "symptoms": [
+        "Light and dark green mottled or mosaic pattern",
+        "Darker bands may follow the veins",
+        "Leaves may curl or cup downwards",
+        "Plants can be stunted"
+      ],
+      "causes": "Most often Bean common mosaic virus or a related virus.",
+      "transmission": [
+        "Infected seed",
+        "Aphids feeding on plants",
+        "Mechanical contact, and occasionally pollen"
+      ],
+      "prevention": [
+        "Use certified disease-free seed",
+        "Grow resistant varieties",
+        "Manage aphid populations"
+      ],
+      "management": [
+        "There is no cure for an infected plant",
+        "Do not save seed from plants showing symptoms",
+        "Ask an extension officer to confirm the virus"
+      ],
+      "sources": [
+        {
+          "title": "Utah State Univ. Extension - Bean common mosaic virus",
+          "url": "https://extension.usu.edu/vegetableguide/legumes/bean-common-mosaic-virus.php"
+        },
+        {
+          "title": "UC IPM - Bean common mosaic",
+          "url": "https://ipm.ucanr.edu/agriculture/dry-beans/bean-common-mosaic/"
+        },
+        {
+          "title": "Michigan State Univ. - Dry bean disease picture tour",
+          "url": "https://www.canr.msu.edu/uploads/files/Research_Center/Saginaw_Valley/PicTours/Picture_Tour_Dry_Bean_Diseases.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "beans",
+      "slug": "rust",
+      "name": "Bean Rust",
+      "category": "disease",
+      "scientific_name": "Uromyces appendiculatus",
+      "match_names": [
+        "rust",
+        "bean rust",
+        "common bean rust"
+      ],
+      "summary": "A fungal disease that produces rust-coloured pustules.",
+      "symptoms": [
+        "Small yellow or white raised spots at first",
+        "Spots become reddish-brown pustules that shed spores",
+        "Pustules may have a yellow halo",
+        "Severe infection browns and kills leaf tissue"
+      ],
+      "causes": "The fungus Uromyces appendiculatus. Cool to moderate, moist conditions favour it.",
+      "transmission": [
+        "Spores carried by wind within and between fields",
+        "Spores surviving on old bean straw and volunteer plants"
+      ],
+      "prevention": [
+        "Plant resistant varieties",
+        "Rotate with non-host crops for at least two years",
+        "Remove volunteer beans and bury infected residue"
+      ],
+      "management": [
+        "Scout often, starting with lower leaves",
+        "Ask an extension officer whether a fungicide is worthwhile and which product is registered locally"
+      ],
+      "sources": [
+        {
+          "title": "Univ. of Nebraska-Lincoln - Rust of dry bean (G1766)",
+          "url": "https://extensionpubs.unl.edu/publication/g1766/html/view"
+        },
+        {
+          "title": "UNL CropWatch - Dry bean rust",
+          "url": "https://cropwatch.unl.edu/plantdisease/drybean/rust"
+        }
+      ]
+    },
+    {
+      "crop": "beans",
+      "slug": "angular-leaf-spot",
+      "name": "Angular Leaf Spot",
+      "category": "disease",
+      "scientific_name": "Pseudocercospora griseola",
+      "match_names": [
+        "angular leaf spot",
+        "bean angular leaf spot",
+        "angular leafspot"
+      ],
+      "summary": "A fungal disease with angular spots bounded by the leaf veins.",
+      "symptoms": [
+        "Angular grey to light brown spots limited by veins, often with a yellow halo",
+        "Fungal growth on leaf undersides",
+        "Dark sunken spots may appear on pods and stems",
+        "Heavy infection causes early leaf fall"
+      ],
+      "causes": "The fungus Pseudocercospora griseola. Moderate temperatures with alternating wet and dry periods favour it.",
+      "transmission": [
+        "Airborne spores",
+        "Infected seed",
+        "Rain splash",
+        "Survival in crop residue and volunteer plants"
+      ],
+      "prevention": [
+        "Use seed certified free of the fungus",
+        "Rotate beans with other crops for at least two years",
+        "Plant resistant varieties"
+      ],
+      "management": [
+        "After harvest, collect and destroy or bury crop residue",
+        "If fungicide is needed, ask an extension officer about locally registered products (copper or mancozeb are cited by the source)"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Bean angular leaf spot",
+          "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/bean_angular_leaf_spot_216.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "healthy",
+      "name": "Healthy Cassava",
+      "category": "healthy",
+      "scientific_name": "Manihot esculenta",
+      "match_names": [
+        "healthy",
+        "healthy cassava",
+        "healthy leaf"
+      ],
+      "summary": "The model found the leaf closest to its healthy examples. Roots can be infected (for example by brown streak) while leaves look healthy.",
+      "symptoms": [
+        "Normal leaf shape and colour",
+        "No mosaic, spots, mites or mealybug damage"
+      ],
+      "causes": "Not a disease.",
+      "transmission": "Not applicable.",
+      "prevention": [
+        "Take cuttings only from healthy plants",
+        "Use resistant or tolerant varieties",
+        "Inspect plants regularly"
+      ],
+      "management": [
+        "Keep monitoring young leaves, older leaves and stems",
+        "Scan more leaves from different plants"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Cassava brown streak disease",
+          "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/cassava_brown_streak_disease_439.pdf"
+        },
+        {
+          "title": "ISPP - Cassava diseases",
+          "url": "https://www.isppweb.org/foodsecurity_casava_diseases.asp"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "mealybug",
+      "name": "Cassava Mealybug Damage",
+      "category": "pest",
+      "scientific_name": "Phenacoccus manihoti",
+      "match_names": [
+        "mealybug",
+        "mealybug damage",
+        "mealy bug",
+        "mealy bug damage"
+      ],
+      "summary": "Insect pest damage rather than an infection.",
+      "symptoms": [
+        "Shortened internodes and 'bunchy top' shoot tips",
+        "Distorted stems",
+        "Dried leaves and leaf drop",
+        "Usually worse in the dry season"
+      ],
+      "causes": "Sap feeding by the cassava mealybug.",
+      "transmission": [
+        "Young crawlers carried by wind",
+        "Infested stem cuttings"
+      ],
+      "prevention": [
+        "Plant healthy, uninfested cuttings",
+        "Plant early, at the start of the rains",
+        "Improve soil fertility"
+      ],
+      "management": [
+        "Protect natural enemies such as the parasitic wasp Anagyrus (Apoanagyrus) lopezi and ladybird beetles",
+        "Avoid pesticides that kill natural enemies",
+        "Report outbreaks to an extension officer"
+      ],
+      "sources": [
+        {
+          "title": "IITA - Pest control in cassava farms",
+          "url": "https://www.iita.org/wp-content/uploads/2016/06/Pest_control_in_cassava_farms.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "anthracnose",
+      "name": "Cassava Anthracnose",
+      "category": "disease",
+      "scientific_name": "Colletotrichum gloeosporioides f. sp. manihotis",
+      "match_names": [
+        "anthracnose",
+        "cassava anthracnose disease",
+        "anthracnose disease"
+      ],
+      "summary": "A fungal disease seen mainly as stem cankers.",
+      "symptoms": [
+        "Cankers or sores on stems",
+        "Wilting and leaf drop",
+        "Shoot die-back, often starting in the wet season"
+      ],
+      "causes": "The fungus Colletotrichum gloeosporioides f. sp. manihotis.",
+      "transmission": [
+        "Spores spread by wind and rain splash",
+        "Entry through wounds, including feeding holes of the bug Pseudotheraptus devastans",
+        "Infected stem cuttings"
+      ],
+      "prevention": [
+        "Plant resistant varieties",
+        "Use cuttings from canker-free stems"
+      ],
+      "management": [
+        "Burn infected stems and leaves after harvest",
+        "Ask an extension officer before using any fungicide on cuttings"
+      ],
+      "sources": [
+        {
+          "title": "ISPP - Cassava diseases",
+          "url": "https://www.isppweb.org/foodsecurity_casava_diseases.asp"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "green-mite",
+      "name": "Cassava Green Mite Damage",
+      "category": "pest",
+      "scientific_name": "Mononychellus tanajoa",
+      "match_names": [
+        "green mite",
+        "green mite damage",
+        "cassava green mite"
+      ],
+      "summary": "Mite pest damage rather than an infection.",
+      "symptoms": [
+        "Tiny yellow spots on upper leaf surfaces",
+        "Small, narrow young leaves",
+        "'Candlestick' shoot tip after terminal leaves die",
+        "Usually worse in the dry season"
+      ],
+      "causes": "Sap feeding by the cassava green mite on young leaves and shoot tips.",
+      "transmission": [
+        "Wind",
+        "Infested stem cuttings"
+      ],
+      "prevention": [
+        "Grow tolerant varieties recommended locally",
+        "Plant healthy cuttings and plant early"
+      ],
+      "management": [
+        "Protect the predatory mite Typhlodromalus aripo",
+        "Avoid pesticides that kill natural enemies",
+        "Check young leaves and shoot tips regularly"
+      ],
+      "sources": [
+        {
+          "title": "IITA - Pest control in cassava farms",
+          "url": "https://www.iita.org/wp-content/uploads/2016/06/Pest_control_in_cassava_farms.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "bacterial-blight",
+      "name": "Cassava Bacterial Blight",
+      "category": "disease",
+      "scientific_name": "Xanthomonas phaseoli pv. manihotis (formerly X. axonopodis pv. manihotis)",
+      "match_names": [
+        "bacterial blight",
+        "cassava bacterial blight",
+        "cbb"
+      ],
+      "summary": "A serious bacterial disease of leaves and stems.",
+      "symptoms": [
+        "Angular water-soaked spots limited by veins",
+        "Spots merge into brown areas with yellow borders",
+        "Creamy-white ooze may appear",
+        "Wilting, die-back and blackened 'candle' shoot tips"
+      ],
+      "causes": "A Xanthomonas bacterium that moves through the plant's water-conducting tissue.",
+      "transmission": [
+        "Wind-driven rain",
+        "Contaminated tools, people and animals",
+        "Infected cuttings and seed over long distances"
+      ],
+      "prevention": [
+        "Take cuttings only from healthy plantations",
+        "Do not plant next to or downwind of infected plots",
+        "Leave 1-2 years before replanting cassava on the same land",
+        "Use tolerant varieties"
+      ],
+      "management": [
+        "Remove infected plants during dry weather",
+        "Clean tools after use",
+        "Collect and burn or bury debris after harvest",
+        "Chemical control is not an option for this disease"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Cassava bacterial blight",
+          "url": "https://apps.lucidcentral.org/pppw_v10/pdf/web_full/cassava_bacterial_blight_173.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "brown-streak",
+      "name": "Cassava Brown Streak",
+      "category": "disease",
+      "scientific_name": "Cassava brown streak virus (CBSV) and Ugandan cassava brown streak virus (UCBSV)",
+      "match_names": [
+        "brown streak",
+        "cassava brown streak disease",
+        "brown streak disease",
+        "cbsd"
+      ],
+      "summary": "A viral disease that can rot the storage roots.",
+      "symptoms": [
+        "Yellow patches along secondary veins, often merging",
+        "Dark streaks may appear on young green stems",
+        "Brown dry rot in roots",
+        "Leaves can look healthy while roots are infected"
+      ],
+      "causes": "Two related viruses, CBSV and UCBSV.",
+      "transmission": [
+        "Infected planting material (main long-distance route)",
+        "Whiteflies (Bemisia tabaci) over short distances"
+      ],
+      "prevention": [
+        "Use certified or clean cuttings from monitored plants",
+        "Plant tolerant or resistant varieties"
+      ],
+      "management": [
+        "Remove infected plants",
+        "Burn stems from diseased plants after harvest",
+        "Avoid broad-spectrum insecticides",
+        "Report suspected cases to an extension officer"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Cassava brown streak disease",
+          "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/cassava_brown_streak_disease_439.pdf"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "nutrient-deficiency",
+      "name": "Cassava Nutrient Deficiency",
+      "category": "nutrient",
+      "scientific_name": "",
+      "match_names": [
+        "nutrient deficiency",
+        "cassava nutrient deficiency",
+        "nutritional deficiency"
+      ],
+      "summary": "The model does not say which nutrient is lacking. Confirm with a soil or leaf tissue test before adding fertiliser.",
+      "symptoms": [
+        "Nitrogen: reduced growth, yellowing from lower leaves in some varieties",
+        "Potassium: reduced growth, much branching, sometimes spotting and edge death on lower leaves",
+        "Magnesium: yellowing between veins of lower leaves",
+        "Zinc: yellow or white spots between veins of young, narrow leaves"
+      ],
+      "causes": "Too little of one or more plant nutrients in the soil.",
+      "transmission": "Not contagious.",
+      "prevention": [
+        "Test the soil",
+        "Return stems and leaves to the soil",
+        "Maintain soil fertility over successive crops"
+      ],
+      "management": [
+        "Get a soil or tissue analysis to identify the nutrient",
+        "Ask an extension officer for a fertiliser type and rate suited to your soil"
+      ],
+      "sources": [
+        {
+          "title": "Howeler (CIAT) - Fertility maintenance and liming of cassava",
+          "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/8aa0d0b8-57ee-4758-9dd6-47afebeb5b63/content"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "mosaic",
+      "name": "Cassava Mosaic",
+      "category": "disease",
+      "scientific_name": "Cassava mosaic begomoviruses (family Geminiviridae)",
+      "match_names": [
+        "mosaic",
+        "cassava mosaic",
+        "cassava mosaic disease",
+        "mosaic disease",
+        "cmd"
+      ],
+      "summary": "A widespread viral disease.",
+      "symptoms": [
+        "Green patches mixed with yellow or white areas",
+        "Small, distorted leaves",
+        "Stunted plants and poor root yield"
+      ],
+      "causes": "A group of related cassava mosaic viruses.",
+      "transmission": [
+        "Infected stem cuttings (main route)",
+        "The whitefly Bemisia tabaci"
+      ],
+      "prevention": [
+        "Plant resistant improved varieties",
+        "Use virus-free cuttings"
+      ],
+      "management": [
+        "Remove and destroy diseased plants (roguing)",
+        "Never take cuttings from infected plants"
+      ],
+      "sources": [
+        {
+          "title": "ISPP - Cassava diseases",
+          "url": "https://www.isppweb.org/foodsecurity_casava_diseases.asp"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "leaf-spot",
+      "name": "Cassava Leaf Spot (brown leaf spot profile)",
+      "category": "disease",
+      "scientific_name": "Passalora henningsii (formerly Cercosporidium henningsii)",
+      "match_names": [
+        "leaf spot",
+        "cassava leaf spot",
+        "brown leaf spot",
+        "cassava brown leaf spot"
+      ],
+      "summary": "The class name 'Leaf Spot' does not say which leaf spot. This profile describes brown leaf spot; other leaf spots exist, so confirm in the field.",
+      "symptoms": [
+        "Round then angular brown spots with dark borders, up to about 15 mm, limited by veins",
+        "Sometimes a faint yellow margin; grey underside",
+        "Mostly older, lower leaves",
+        "Early leaf fall"
+      ],
+      "causes": "The fungus Passalora henningsii (brown leaf spot).",
+      "transmission": [
+        "Wind",
+        "Rain splash",
+        "Fungus surviving in diseased leaves on the plant or ground"
+      ],
+      "prevention": [
+        "Avoid overcrowding, wider spacing lowers humidity"
+      ],
+      "management": [
+        "It is often a minor disease; monitor before taking action",
+        "Ask an extension officer to confirm which leaf spot is present"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Cassava brown leaf spot",
+          "url": "https://apps.lucidcentral.org/pppw_v12/text/web_full/entities/cassava_brown_leaf_spot_095.htm"
+        }
+      ]
+    },
+    {
+      "crop": "beans",
+      "slug": "anthracnose",
+      "name": "Bean Anthracnose",
+      "category": "disease",
+      "scientific_name": "Colletotrichum lindemuthianum",
+      "match_names": [
+        "anthracnose",
+        "bean anthracnose",
+        "colletotrichum"
+      ],
+      "summary": "Fungal disease that can affect leaves, stems and pods. Seed-borne infection is important.",
+      "symptoms": [
+        "Dark, sunken lesions on pods",
+        "Brick-red to black lesions on stems and leaf veins",
+        "Leaf spots that may follow veins"
+      ],
+      "causes": "Fungus Colletotrichum lindemuthianum, often introduced with infected seed.",
+      "transmission": [
+        "Infected seed",
+        "Rain splash",
+        "Contaminated tools and debris"
+      ],
+      "prevention": [
+        "Use certified disease-free seed",
+        "Rotate away from beans for 2–3 years where practical",
+        "Avoid working fields when foliage is wet"
+      ],
+      "management": [
+        "Rogue heavily infected plants early if limited",
+        "Do not save seed from affected fields",
+        "Ask extension about resistant varieties and approved fungicide options if pressure is high"
+      ],
+      "sources": [
+        {
+          "title": "Pacific Pests & Pathogens - Bean anthracnose",
+          "url": "https://apps.lucidcentral.org/ppp/"
+        }
+      ]
+    },
+    {
+      "crop": "beans",
+      "slug": "bacterial-blight",
+      "name": "Common Bacterial Blight of Bean",
+      "category": "disease",
+      "scientific_name": "Xanthomonas axonopodis pv. phaseoli (and related pathovars)",
+      "match_names": [
+        "bacterial blight",
+        "common blight",
+        "xanthomonas"
+      ],
+      "summary": "Bacterial disease favoured by warm, wet conditions. Can be seed-borne.",
+      "symptoms": [
+        "Water-soaked spots that become necrotic with yellow margins",
+        "Large irregular lesions on leaves",
+        "Pod lesions that may be greasy-looking"
+      ],
+      "causes": "Bacterial pathogens in the Xanthomonas group.",
+      "transmission": [
+        "Infected seed",
+        "Rain splash",
+        "Contaminated tools"
+      ],
+      "prevention": [
+        "Use clean seed",
+        "Avoid overhead irrigation late in the day when possible",
+        "Rotate crops"
+      ],
+      "management": [
+        "Copper-based products are sometimes used under extension guidance; they do not eliminate the pathogen from seed",
+        "Destroy infected debris after harvest where recommended",
+        "Confirm identity with a plant clinic if unsure"
+      ],
+      "sources": [
+        {
+          "title": "FAO / regional bean disease guides",
+          "url": "https://www.fao.org"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "healthy",
+      "name": "Healthy Maize",
+      "category": "healthy",
+      "scientific_name": "Zea mays",
+      "match_names": [
+        "healthy",
+        "healthy maize",
+        "healthy corn",
+        "healthy leaf"
+      ],
+      "summary": "The model found the leaf closest to its healthy examples. This does not rule out problems elsewhere on the plant or in the field.",
+      "symptoms": [
+        "Uniform green colour without major lesions or streaking for the growth stage"
+      ],
+      "causes": "Not a disease.",
+      "transmission": "Not applicable.",
+      "prevention": [
+        "Use quality seed of varieties suited to your zone",
+        "Follow recommended spacing and fertility based on soil tests",
+        "Scout regularly for pests and diseases"
+      ],
+      "management": [
+        "Keep monitoring",
+        "Scan more leaves from different plants if anything looks unusual"
+      ],
+      "sources": [
+        {
+          "title": "RAB maize production guidance",
+          "url": "https://www.rab.gov.rw"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "northern-leaf-blight",
+      "name": "Northern Leaf Blight",
+      "category": "disease",
+      "scientific_name": "Exserohilum turcicum (Setosphaeria turcica)",
+      "match_names": [
+        "northern leaf blight",
+        "nlb",
+        "turcicum",
+        "leaf blight"
+      ],
+      "summary": "Fungal leaf blight that produces long elliptical gray-green to tan lesions. Severity depends on weather and hybrid resistance.",
+      "symptoms": [
+        "Long cigar-shaped lesions on leaves",
+        "Lesions may have darker borders",
+        "Severe cases can blight large leaf areas"
+      ],
+      "causes": "Fungus Exserohilum turcicum.",
+      "transmission": [
+        "Airborne spores",
+        "Infected crop residue"
+      ],
+      "prevention": [
+        "Plant resistant hybrids when available",
+        "Manage residue in continuous maize systems",
+        "Avoid highly susceptible varieties in high-pressure areas"
+      ],
+      "management": [
+        "Confirm diagnosis in the field",
+        "Ask extension about fungicide thresholds and products registered for your area",
+        "Plan hybrid choice for the next season"
+      ],
+      "sources": [
+        {
+          "title": "CIMMYT / maize pathology resources",
+          "url": "https://www.cimmyt.org"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "gray-leaf-spot",
+      "name": "Gray Leaf Spot",
+      "category": "disease",
+      "scientific_name": "Cercospora zeae-maydis",
+      "match_names": [
+        "gray leaf spot",
+        "grey leaf spot",
+        "gls",
+        "cercospora"
+      ],
+      "summary": "Fungal disease favoured by humidity and continuous maize. Lesions are typically rectangular and restricted by veins.",
+      "symptoms": [
+        "Rectangular lesions parallel to veins",
+        "Gray to tan colour",
+        "Lesions may coalesce under high pressure"
+      ],
+      "causes": "Fungus Cercospora zeae-maydis.",
+      "transmission": [
+        "Infected residue",
+        "Airborne spores"
+      ],
+      "prevention": [
+        "Resistant hybrids",
+        "Crop rotation and residue management where practical"
+      ],
+      "management": [
+        "Confirm in field",
+        "Discuss fungicide options and economics with extension if pressure is high"
+      ],
+      "sources": [
+        {
+          "title": "University / CIMMYT gray leaf spot notes",
+          "url": "https://www.cimmyt.org"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "common-rust",
+      "name": "Common Rust of Maize",
+      "category": "disease",
+      "scientific_name": "Puccinia sorghi",
+      "match_names": [
+        "common rust",
+        "maize rust",
+        "rust",
+        "puccinia"
+      ],
+      "summary": "Rust fungus producing cinnamon-brown pustules on leaves. Many hybrids have good resistance.",
+      "symptoms": [
+        "Small cinnamon-brown pustules on both leaf surfaces",
+        "Pustules rupture to release spores",
+        "Severe infection can cause leaf yellowing"
+      ],
+      "causes": "Fungus Puccinia sorghi.",
+      "transmission": [
+        "Airborne urediniospores"
+      ],
+      "prevention": [
+        "Resistant hybrids are the primary control",
+        "Avoid highly susceptible varieties in rust-prone seasons"
+      ],
+      "management": [
+        "Usually managed through hybrid choice",
+        "Fungicides are rarely the first option for common rust on resistant hybrids — confirm with extension"
+      ],
+      "sources": [
+        {
+          "title": "CIMMYT maize disease resources",
+          "url": "https://www.cimmyt.org"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "fall-armyworm",
+      "name": "Fall Armyworm Damage",
+      "category": "pest",
+      "scientific_name": "Spodoptera frugiperda",
+      "match_names": [
+        "fall armyworm",
+        "faw",
+        "armyworm",
+        "spodoptera"
+      ],
+      "summary": "Caterpillar pest that feeds on maize leaves and can damage the whorl. Early scouting is critical.",
+      "symptoms": [
+        "Window-pane feeding on young leaves",
+        "Ragged holes and frass in the whorl",
+        "Larvae may be found in the funnel"
+      ],
+      "causes": "Larvae of Spodoptera frugiperda.",
+      "transmission": [
+        "Adult moths lay eggs; larvae feed on plants"
+      ],
+      "prevention": [
+        "Scout from early vegetative stages",
+        "Conserve natural enemies",
+        "Avoid calendar spraying that destroys beneficial insects"
+      ],
+      "management": [
+        "Use economic thresholds recommended by RAB / local extension",
+        "Apply only registered products at the correct stage if thresholds are exceeded",
+        "Hand-picking may help in very small plots"
+      ],
+      "sources": [
+        {
+          "title": "FAO Fall Armyworm guidance",
+          "url": "https://www.fao.org/fall-armyworm"
+        },
+        {
+          "title": "RAB pest management advice",
+          "url": "https://www.rab.gov.rw"
+        }
+      ]
+    },
+    {
+      "crop": "maize",
+      "slug": "nitrogen-deficiency",
+      "name": "Possible Nitrogen Deficiency Symptoms",
+      "category": "nutrient",
+      "scientific_name": null,
+      "match_names": [
+        "nitrogen deficiency",
+        "n deficiency",
+        "nitrogen",
+        "yellowing"
+      ],
+      "summary": "Pale green to yellow older leaves with V-shaped yellowing from the tip can indicate nitrogen stress, but waterlogging, root damage and some diseases can look similar. Confirm before fertilizing.",
+      "symptoms": [
+        "Yellowing starting on older leaves",
+        "V-shaped chlorosis from leaf tip toward midrib (classic N pattern)",
+        "Stunted growth in severe cases"
+      ],
+      "causes": "Insufficient available nitrogen, or conditions that limit N uptake (waterlogging, poor roots).",
+      "transmission": "Not a pathogen.",
+      "prevention": [
+        "Base nitrogen applications on soil tests and local recommendations",
+        "Maintain organic matter",
+        "Avoid waterlogging"
+      ],
+      "management": [
+        "Do not apply fertilizer rates based on leaf colour alone",
+        "Consider soil testing and field history",
+        "If N is confirmed limiting, follow RAB or local agronomist guidance on timing and rates"
+      ],
+      "sources": [
+        {
+          "title": "FAO fertilizer and plant nutrition guides",
+          "url": "https://www.fao.org"
+        },
+        {
+          "title": "RAB soil fertility programs",
+          "url": "https://www.rab.gov.rw"
+        }
+      ]
+    },
+    {
+      "crop": "cassava",
+      "slug": "red-mite",
+      "name": "Cassava Red Spider Mite Damage",
+      "category": "pest",
+      "scientific_name": "Tetranychus spp. / related mites",
+      "match_names": [
+        "red mite",
+        "red spider mite",
+        "spider mite",
+        "tetranychus"
+      ],
+      "summary": "Mites feed on leaf undersides causing stippling, yellowing and sometimes webbing in heavy infestations. Hot, dry conditions favour outbreaks.",
+      "symptoms": [
+        "Fine stippling on upper leaf surface",
+        "Yellowing or bronzing",
+        "Webbing in severe cases",
+        "Mites visible on undersides with magnification"
+      ],
+      "causes": "Spider mites feeding on leaves.",
+      "transmission": [
+        "Wind",
+        "Infested planting material",
+        "Movement of people and tools"
+      ],
+      "prevention": [
+        "Avoid unnecessary broad-spectrum insecticides that kill natural enemies",
+        "Monitor undersides of leaves in dry periods",
+        "Maintain plant vigour without excessive nitrogen that can favour mites"
+      ],
+      "management": [
+        "Confirm mite presence before treating",
+        "Use selective options and thresholds recommended by extension",
+        "Water stress management can reduce severity in some cases"
+      ],
+      "sources": [
+        {
+          "title": "IITA cassava pest resources",
+          "url": "https://www.iita.org"
+        }
+      ]
+    }
+  ]
+}

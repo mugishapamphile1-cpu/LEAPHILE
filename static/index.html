@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEAPHILE - Plant Intelligence Platform</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f3d2e'/><path d='M7 24C7 12 15 7 26 7c0 12-6 18-17 17' fill='%2374c69d'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo" data-icon="leaf"></span>
+      <div><strong>LEAPHILE</strong><small>Plant Intelligence Platform</small></div>
+    </div>
+    <nav id="nav" aria-label="Main">
+      <a href="#dashboard" data-icon="grid">Dashboard</a>
+      <a href="#scanner" data-icon="scan">AI Scanner</a>
+      <a href="#webcam" data-icon="camera">Live Webcam</a>
+      <a href="#field" data-icon="field">Field Scanner</a>
+      <a href="#diseases" data-icon="book">Disease Centre</a>
+      <a href="#history" data-icon="clock">Scan History</a>
+      <a href="#reports" data-icon="file">Field Reports</a>
+      <a href="#fertilizer" data-icon="leaf">Fertilizer Guide</a>
+      <a href="#settings" data-icon="gear">Settings</a>
+    </nav>
+    <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" aria-label="Open menu" data-icon="menu"></button>
+      <h1 id="page-title">Dashboard</h1>
+      <button class="theme-toggle" id="theme-btn" type="button" title="Toggle theme">🌓 Theme</button>
+      <button class="btn" data-go="scanner" data-icon="scan">Quick scan</button>
+    </header>
+    <div id="banner" class="notice error" hidden></div>
+
+    <!-- DASHBOARD -->
+    <section class="page" id="page-dashboard">
+      <div class="stats" id="stats"><div class="loading">Loading statistics</div></div>
+      <div class="columns">
+        <div class="card">
+          <h2>Choose a crop to scan</h2>
+          <div class="crop-grid" id="dash-crops"></div>
+        </div>
+        <div class="card">
+          <h2>AI model status</h2>
+          <ul class="list" id="dash-models"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Recent scans</h2><a href="#history">View all</a></div>
+        <div id="dash-recent"></div>
+      </div>
+    </section>
+
+    <!-- AI SCANNER -->
+    <section class="page" id="page-scanner">
+      <div class="columns">
+        <div class="card">
+          <h2>1. Select crop</h2>
+          <div class="segmented" data-crop-picker="scanner"></div>
+          <h2>2. Add a leaf photo</h2>
+          <label class="dropzone" id="drop">
+            <input type="file" id="file" accept="image/*">
+            <span data-icon="upload"></span>
+            <strong>Drag a photo here or click to choose</strong>
+            <small>One leaf, in focus, good light</small>
+          </label>
+          <img id="preview" class="preview" alt="Selected leaf" hidden>
+          <div class="actions">
+            <button class="btn" id="analyze" disabled>Analyze Leaf</button>
+            <button class="btn ghost" id="reset-scan" hidden>Scan another image</button>
+          </div>
+          <div id="scan-status" role="status"></div>
+        </div>
+        <div class="card" id="scan-result"><p class="empty">Your result will appear here.</p></div>
+      </div>
+    </section>
+
+    <!-- LIVE WEBCAM -->
+    <section class="page" id="page-webcam">
+      <div class="columns">
+        <div class="card">
+          <h2>Select crop</h2>
+          <div class="segmented" data-crop-picker="webcam"></div>
+          <div class="camera">
+            <video id="cam-video" playsinline muted autoplay hidden></video>
+            <img id="cam-shot" alt="Captured leaf" hidden>
+            <p id="cam-placeholder">Camera is off</p>
+          </div>
+          <label class="field">Camera <select id="cam-select"><option value="environment">Rear camera (mobile)</option><option value="user">Front camera</option></select></label>
+          <div class="actions">
+            <button class="btn" id="cam-start">Start camera</button>
+            <button class="btn" id="cam-capture" hidden>Capture and analyze</button>
+            <button class="btn ghost" id="cam-again" hidden>Scan again</button>
+            <button class="btn danger" id="cam-stop" hidden>Stop camera</button>
+          </div>
+          <div id="cam-status" role="status"></div>
+          <label class="link-input">No live preview? Take a photo with your device instead
+            <input type="file" id="cam-file" accept="image/*" capture="environment"></label>
+        </div>
+        <div class="card" id="cam-result"><p class="empty">Capture a leaf to see the result.</p></div>
+      </div>
+    </section>
+
+    <!-- FIELD SCANNER -->
+    <section class="page" id="page-field">
+      <div class="notice">The models classify <b>individual leaves</b>. Photograph one leaf from each of several plants across the field. Results describe those sampled plants only, not every plant. A wide photo of a field cannot be analyzed.</div>
+      <div class="columns">
+        <div class="card">
+          <h2>1. Field details</h2>
+          <label class="field">Farm or field name <input id="f-name" maxlength="100" placeholder="e.g. North plot"></label>
+          <label class="field">Inspection date <input id="f-date" type="date"></label>
+          <div class="segmented" data-crop-picker="field"></div>
+          <div class="actions">
+            <button class="btn ghost" id="gps-btn" data-icon="pin">Add GPS location (optional)</button>
+            <button class="btn ghost" id="gps-clear" hidden>Remove location</button>
+          </div>
+          <div id="gps-status" role="status"></div>
+        </div>
+        <div class="card">
+          <h2>2. Inspection checklist</h2>
+          <div id="checklist"></div>
+          <label class="field">Notes <textarea id="f-notes" rows="3" maxlength="2000"></textarea></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. Leaf samples (one per plant)</h2>
+        <label class="dropzone small" id="f-drop">
+          <input type="file" id="f-files" accept="image/*" multiple>
+          <span data-icon="upload"></span><strong>Drag photos here or click to choose several</strong>
+        </label>
+        <div class="actions">
+          <button class="btn ghost" id="f-cam-start" data-icon="camera">Use camera</button>
+          <button class="btn" id="f-cam-capture" hidden>Capture plant</button>
+          <button class="btn danger" id="f-cam-stop" hidden>Close camera</button>
+        </div>
+        <div class="camera small" id="f-cam-box" hidden><video id="f-video" playsinline muted autoplay></video></div>
+        <div id="f-status" role="status"></div>
+        <div class="samples" id="f-samples"></div>
+        <div class="actions">
+          <button class="btn" id="f-analyze" disabled>Analyze all</button>
+          <button class="btn" id="f-save" disabled>Save field report</button>
+          <button class="btn ghost" id="f-new">New inspection</button>
+        </div>
+      </div>
+      <div id="f-summary"></div>
+    </section>
+
+    <!-- DISEASE CENTRE -->
+    <section class="page" id="page-diseases">
+      <div class="filters">
+        <input type="search" id="d-search" placeholder="Search name, symptom or cause">
+        <select id="d-crop" data-crop-select><option value="">All crops</option></select>
+      </div>
+      <div class="profile-grid" id="d-list"></div>
+    </section>
+
+    <!-- SCAN HISTORY -->
+    <section class="page" id="page-history">
+      <div class="filters">
+        <input type="search" id="h-search" placeholder="Search condition, crop or date (YYYY-MM-DD)">
+        <select id="h-crop" data-crop-select><option value="">All crops</option></select>
+        <select id="h-status"><option value="">All results</option><option value="healthy">Healthy</option><option value="problem">Potential problem</option><option value="uncertain">Uncertain</option></select>
+      </div>
+      <div class="card"><div id="h-list"></div>
+        <div class="actions center"><button class="btn ghost" id="h-more" hidden>Load more</button></div>
+      </div>
+    </section>
+
+    <!-- FIELD REPORTS -->
+    <section class="page" id="page-reports">
+      <div id="report-list"></div>
+      <div id="report-detail"></div>
+    </section>
+
+
+    <!-- FERTILIZER GUIDE -->
+    <section class="page" id="page-fertilizer">
+      <div class="notice info">General information only. LEAPHILE never prescribes fertilizer quantities. Always use a soil test and local RAB / extension advice before applying mineral fertilizers.</div>
+      <div class="filters">
+        <input type="search" id="fert-search" placeholder="Search name, nutrient or type">
+        <select id="fert-crop" data-crop-select><option value="">All crops</option></select>
+      </div>
+      <div class="fert-grid" id="fert-list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="columns">
+        <form class="card" id="settings-form">
+          <h2>Preferences</h2>
+          <label class="field">Uncertainty threshold: <b id="s-threshold-value"></b>%
+            <input type="range" id="s-threshold" min="40" max="95" step="1">
+            <small>Results with lower model confidence are marked Uncertain. It applies to new scans only.</small></label>
+          <label class="field">Default crop <select id="s-crop" data-crop-select></select></label>
+          <label class="check"><input type="checkbox" id="s-thumbs"> Save small photo thumbnails with results</label>
+          <button class="btn">Save settings</button>
+          <div id="s-status" role="status"></div>
+        </form>
+        <div class="card">
+          <h2>AI models</h2>
+          <div id="s-models"></div>
+          <button class="btn ghost" id="s-test">Load and test models</button>
+          <div id="s-test-status" role="status"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>About the results</h2>
+        <p>Confidence is how strongly the model prefers one of its own classes. It is not a guarantee of accuracy. The models always choose from their classes, even for a photo that is not a leaf, and cannot recognise problems they were not trained on.</p>
+        <p>Photos are analyzed in your browser. Results are stored in <code>scans.db</code> on the computer running LEAPHILE.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal"><button class="icon-btn close" id="modal-close" aria-label="Close">✕</button><div id="modal-body"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+
+  <script src="/static/ai.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/field.js"></script>
+  <script src="/static/disease-centre.js"></script>
+  <script>LP.start();</script>
+</body>
+</html>

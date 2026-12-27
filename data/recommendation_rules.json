@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "notes": "Conservative rules. No fertilizer quantities. Prefer confirmation by extension services (RAB and local officers). Distinguish disease/pest from nutrient issues.",
+  "general": {
+    "healthy": {
+      "fertilizer": [
+        "Maintain soil organic matter with compost or well-rotted manure when available.",
+        "Do not apply extra mineral fertilizer solely because a single leaf looked healthy."
+      ],
+      "water": [
+        "Match irrigation or watering to crop stage and soil moisture; avoid prolonged drought and waterlogging."
+      ],
+      "schedule": [
+        "Scout weekly, including leaf undersides and stems.",
+        "Follow recommended crop rotation for the area."
+      ],
+      "warnings": [
+        "A healthy prediction on one leaf does not guarantee the whole plant or field is problem-free."
+      ],
+      "next_steps": [
+        "Continue routine monitoring.",
+        "Scan more leaves from different plants if anything looks unusual."
+      ]
+    },
+    "uncertain": {
+      "warnings": [
+        "Model confidence is below the uncertainty threshold. Do not treat based on this result alone."
+      ],
+      "next_steps": [
+        "Retake the photo: one fully expanded leaf, plain background, even daylight, in focus.",
+        "Scan several more leaves from the same plant and neighbouring plants.",
+        "If symptoms persist, contact a local agricultural extension officer or plant clinic."
+      ]
+    },
+    "generic_problem": {
+      "disease": [
+        "Confirm the identity of the problem in the field before spending money on treatment.",
+        "Remove and destroy heavily affected plant material when recommended for the specific disease.",
+        "Clean tools and hands between plants when moving from symptomatic to healthy areas."
+      ],
+      "pest": [
+        "Identify the pest before applying any control measure.",
+        "Prefer cultural controls (sanitation, resistant varieties, beneficial insects) first where possible."
+      ],
+      "soil": [
+        "If leaves show yellowing, purpling or interveinal chlorosis without clear disease signs, consider a soil or tissue test before applying fertilizer.",
+        "Do not assume every unhealthy-looking plant needs fertilizer; over-application can worsen some problems."
+      ],
+      "warnings": [
+        "AI screening is not a laboratory diagnosis.",
+        "Contact a qualified agricultural specialist before using pesticides or changing fertilizer rates significantly."
+      ],
+      "next_steps": [
+        "Record the location and severity of symptoms.",
+        "Schedule a follow-up inspection in 5–7 days.",
+        "Consult RAB or local extension services for confirmed management options suitable for your area."
+      ]
+    }
+  },
+  "crops": {
+    "beans": {
+      "healthy": {
+        "schedule": [
+          "Rotate beans with non-legume crops where possible.",
+          "Use certified seed of varieties recommended for your zone."
+        ]
+      },
+      "diseases": {
+        "mosaic": {
+          "disease": [
+            "Viral mosaic has no chemical cure on the plant.",
+            "Do not save seed from symptomatic plants.",
+            "Manage aphids that can spread some mosaic viruses."
+          ],
+          "pest": [
+            "Monitor and manage aphid populations using recommended integrated methods."
+          ],
+          "fertilizer_needed": "unlikely",
+          "fertilizer_note": "Fertilizer will not cure a virus. Focus on sanitation, seed quality and vector management.",
+          "contact_specialist": true,
+          "follow_up_days": 7
+        },
+        "angularleafspot": {
+          "disease": [
+            "Angular leaf spot is fungal; reduce leaf wetness where practical.",
+            "Remove heavily infected debris after harvest if recommended locally.",
+            "Prefer resistant varieties when available."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 7
+        },
+        "rust": {
+          "disease": [
+            "Bean rust is fungal; severity depends on weather and variety.",
+            "Avoid dense canopies that stay wet for long periods when possible.",
+            "Ask extension about resistant varieties and approved fungicide options if disease pressure is high."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 5
+        },
+        "healthy": {
+          "fertilizer_needed": "no"
+        }
+      }
+    },
+    "cassava": {
+      "healthy": {
+        "schedule": [
+          "Use clean planting material from healthy fields or approved sources.",
+          "Practice crop rotation and field sanitation."
+        ]
+      },
+      "diseases": {
+        "cmd": {
+          "disease": [
+            "Cassava mosaic disease is viral; there is no cure for infected plants.",
+            "Rogue (remove) severely affected plants early when practical.",
+            "Plant only clean cuttings from symptom-free sources or resistant varieties."
+          ],
+          "pest": [
+            "Whiteflies can spread cassava mosaic viruses; manage according to local IPM advice."
+          ],
+          "fertilizer_needed": "unlikely",
+          "fertilizer_note": "Fertilizer does not eliminate CMD. Priority is clean planting material and resistant varieties.",
+          "contact_specialist": true,
+          "follow_up_days": 14
+        },
+        "cassavamosaic": {
+          "disease": [
+            "Cassava mosaic disease is viral; there is no cure for infected plants.",
+            "Use clean planting material and resistant varieties where available."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 14
+        },
+        "cbb": {
+          "disease": [
+            "Cassava bacterial blight spreads with rain splash and tools.",
+            "Use clean cuttings; avoid movement of tools from infected to healthy fields without cleaning."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 7
+        },
+        "cassavabacterialblight": {
+          "disease": [
+            "Cassava bacterial blight: start with clean planting material and field sanitation."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "greenmite": {
+          "pest": [
+            "Cassava green mite damage: monitor undersides of leaves.",
+            "Conserve natural enemies; follow local IPM recommendations before any acaricide use."
+          ],
+          "disease": [],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 7
+        },
+        "cassavagreenmite": {
+          "pest": [
+            "Green mite management relies on monitoring and integrated approaches."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "redmite": {
+          "pest": [
+            "Red spider mites thrive in hot, dry conditions; monitor leaf undersides.",
+            "Avoid unnecessary broad-spectrum insecticides that kill natural enemies."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "brownstreak": {
+          "disease": [
+            "Cassava brown streak disease can affect roots severely; use resistant varieties and clean cuttings where available.",
+            "Report unusual root rot patterns to extension services."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 14
+        },
+        "healthy": {
+          "fertilizer_needed": "no"
+        }
+      }
+    },
+    "maize": {
+      "healthy": {
+        "schedule": [
+          "Plant at recommended spacing and time for your agro-ecological zone.",
+          "Scout for fall armyworm and other pests from early vegetative stages."
+        ],
+        "water": [
+          "Critical moisture periods include establishment, flowering and grain filling."
+        ]
+      },
+      "diseases": {
+        "northernleafblight": {
+          "disease": [
+            "Northern leaf blight is favoured by moderate temperatures and leaf wetness.",
+            "Resistant hybrids and crop residue management help reduce pressure."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "grayleafspot": {
+          "disease": [
+            "Gray leaf spot management includes resistant varieties and residue management in continuous maize systems."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "maizerust": {
+          "disease": [
+            "Maize rusts: variety resistance is the main long-term strategy; ask extension about current recommendations."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true
+        },
+        "fallarmyworm": {
+          "pest": [
+            "Fall armyworm: scout early, use recommended thresholds and approved control options for your area.",
+            "Conserve natural enemies; avoid calendar spraying."
+          ],
+          "fertilizer_needed": "unlikely",
+          "contact_specialist": true,
+          "follow_up_days": 5
+        },
+        "nitrogendeficiency": {
+          "soil": [
+            "Pale yellowing of older leaves can indicate nitrogen stress, but other factors (waterlogging, root damage, disease) can look similar."
+          ],
+          "fertilizer_candidates": ["urea", "npk-general", "compost"],
+          "fertilizer_needed": "possible",
+          "fertilizer_note": "Possible N-related symptoms. Confirm with field history and ideally a soil test before applying nitrogen fertilizer. Do not guess rates.",
+          "contact_specialist": true,
+          "follow_up_days": 7
+        },
+        "healthy": {
+          "fertilizer_needed": "no"
+        }
+      }
+    }
+  }
+}

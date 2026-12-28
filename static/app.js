@@ -179,7 +179,8 @@
     const save = async () => {
       try {
         const result = await api("/api/scans", { method: "POST", body });
-        resultEl.innerHTML = resultHTML(result);
+        resultEl.innerHTML = resultHTML(result) + (window.LPGrowth ? LPGrowth.render(crop) : "");
+        if (window.LPGrowth) LPGrowth.bind(resultEl);
         message(statusEl, "Saved to scan history.", "ok");
       } catch (error) {
         const serverUnavailable = !navigator.onLine || error.message.includes("Cannot reach the LEAPHILE server");
@@ -193,6 +194,7 @@
               <p class="confidence">${(top.probability * 100).toFixed(1)}% <small>model confidence; awaiting server validation</small></p></div>
               <h3>All class probabilities</h3>${bars(ranked)}
               <div class="notice warn">Saved on this device only. Pending upload to LEAPHILE server; it is not yet in Scan History.</div>`;
+            if (window.LPGrowth) { resultEl.insertAdjacentHTML("beforeend", LPGrowth.render(crop)); LPGrowth.bind(resultEl); }
             message(statusEl, "Offline scan stored safely on this device. It will sync when the server is reachable.", "ok");
             return;
           } catch (queueError) {

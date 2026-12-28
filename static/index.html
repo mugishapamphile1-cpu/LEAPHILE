@@ -31,6 +31,7 @@
       <a href="#treatments" data-icon="leaf">Treatment Planner</a>
       <a href="#map" data-icon="pin">Field Map</a>
       <a href="#hotspots" data-icon="pin">Disease Hotspots</a>
+      <a href="#tasks" data-icon="clock">Farm Tasks</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -369,5 +370,17 @@
 <script defer src="/static/field-map.js"></script>
 <section class="page" id="page-hotspots"><div class="card"><h2>Smart Disease Hotspots</h2><p>Groups nearby suspected disease observations from Field Map using relative grid positions. Three or more linked observations flag a priority inspection zone. This is not a confirmed outbreak or a measure of disease prevalence.</p><button class="btn" id="hotspot-refresh" type="button">Refresh zones</button> <a href="#map">Open Field Map</a></div><div id="hotspot-results" role="status"></div></section>
 <script defer src="/static/hotspots.js"></script>
+<section class="page" id="page-tasks"><div class="card"><h2>Smart Farm Task Scheduler</h2>
+<p>Plan farm work and track due dates. Reminders appear here while the app is open; no background notifications are sent.</p>
+<p id="task-summary" role="status"></p>
+<form id="task-form">
+<p><label>Field name <input name="field" required maxlength="100"></label></p>
+<p><label>Task <select name="kind"><option>Field inspection</option><option>Planting</option><option>Fertilizer application</option><option>Treatment follow-up</option><option>Watering</option><option>Harvest</option><option>Other</option></select></label></p>
+<p><label>Due date <input name="date" type="date" required></label></p>
+<p><label>Notes <textarea name="note" maxlength="1500"></textarea></label></p>
+<button class="btn" type="submit">Schedule task</button></form>
+<p id="task-status" role="status"></p><button class="btn ghost" id="task-export" type="button">Export tasks</button></div>
+<div id="task-list"></div></section>
+<script defer src="/static/task-scheduler.js"></script>
 </body>
 </html>

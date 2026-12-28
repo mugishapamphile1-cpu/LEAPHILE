@@ -10,6 +10,7 @@ Rules are evidence-oriented and deliberately conservative.
 from __future__ import annotations
 
 import json
+from rab_agronomy import enrich as enrich_rab
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -168,7 +169,7 @@ def build_recommendations(
             f"Confidence ({confidence:.0f}%) is below the {threshold:.0f}% threshold. "
             "Do not treat on this result alone. Retake photos and/or seek field confirmation."
         )
-        return rec
+        return enrich_rab(crop, prediction, status, rec)
 
     if status == "healthy" or cat == "healthy":
         base = general.get("healthy", FALLBACK_GENERAL["healthy"])
@@ -255,7 +256,7 @@ def build_recommendations(
         f"Potential problem predicted: {prediction} ({confidence:.0f}% confidence). "
         "Confirm in the field before treatment. See detailed cards below."
     )
-    return rec
+    return enrich_rab(crop, prediction, status, rec)
 
 
 def _normalise_key(label: str) -> str:

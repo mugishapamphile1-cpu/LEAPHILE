@@ -1,0 +1,9 @@
+# Example Ultralytics YOLO detection dataset configuration.
+# Replace paths and class names with your own labelled dataset.
+path: ./data/row-sweep-dataset
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: plant

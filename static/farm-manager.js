@@ -1,0 +1,14 @@
+/* Smart farm manager: local records, not synchronized. */
+(() => {
+ const key="leaphile-farm-manager-v1", root=document.getElementById("farm-list"), form=document.getElementById("farm-form"), status=document.getElementById("farm-status");
+ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function read(){const a=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(a))throw Error("Invalid farm records");return a;}
+ function save(a){localStorage.setItem(key,JSON.stringify(a));}
+ function render(){try{const a=read();root.innerHTML=a.length?a.map((v,i)=>`<article class="card"><h3>${esc(v.name)}</h3><p>Crop: ${esc(v.crop)} · Area: ${esc(v.area)} ha</p><p>Planted: ${esc(v.planted||"Not recorded")}</p><p>Expected harvest: ${esc(v.expected||"Not recorded")}</p><p>Harvested: ${esc(v.harvest||"Not recorded")} · Yield: ${esc(v.yield||"Not recorded")} kg</p><button class="btn ghost" type="button" data-edit="${i}">Edit</button> <button class="btn ghost" type="button" data-delete-farm="${i}">Delete</button></article>`).join(""):"<p>No fields registered.</p>";}catch(e){status.textContent=e.message;}}
+ let editing=-1;
+ form.addEventListener("submit",e=>{e.preventDefault();try{const a=read(), v=Object.fromEntries(new FormData(form));if(!v.name.trim())throw Error("Enter a field name.");if(v.planted&&v.expected&&v.expected<v.planted)throw Error("Expected harvest must follow planting.");if(editing>=0){if(!a[editing])throw Error("Record no longer exists.");a[editing]=v;}else a.push(v);save(a);editing=-1;form.reset();status.textContent="Field saved on this device.";render();}catch(e){status.textContent="Save failed: "+e.message;}});
+ root.addEventListener("click",e=>{const b=e.target.closest("[data-edit],[data-delete-farm]");if(!b)return;try{const a=read();if(b.dataset.edit!==undefined){editing=Number(b.dataset.edit);const v=a[editing];if(!v)return;for(const [k,val] of Object.entries(v)){if(form.elements.namedItem(k))form.elements.namedItem(k).value=val;}status.textContent="Editing field. Save to apply changes.";form.scrollIntoView();}else if(confirm("Delete this field record?")){a.splice(Number(b.dataset.deleteFarm),1);save(a);editing=-1;form.reset();render();status.textContent="Field deleted.";}}catch(e){status.textContent=e.message;}});
+ document.getElementById("farm-cancel").onclick=()=>{editing=-1;form.reset();status.textContent="Edit cancelled.";};
+ document.getElementById("farm-export").onclick=()=>{try{const u=URL.createObjectURL(new Blob([JSON.stringify(read(),null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="leaphile-farms.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}catch(e){status.textContent=e.message;}};
+ render();
+})();

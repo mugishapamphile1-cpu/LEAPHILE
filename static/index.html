@@ -29,6 +29,7 @@
       <a href="#weather" data-icon="field">Weather Intelligence</a>
       <a href="#alerts" data-icon="clock">Farm Alert Centre</a>
       <a href="#treatments" data-icon="leaf">Treatment Planner</a>
+      <a href="#map" data-icon="pin">Field Map</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -350,5 +351,20 @@
 <button class="btn" type="submit">Save plan</button></form>
 <p id="treatment-status" role="status"></p><button class="btn ghost" id="treatment-export" type="button">Export plans</button></div><div id="treatment-list"></div></section>
 <script defer src="/static/treatment-planner.js"></script>
+<section class="page" id="page-map"><div class="card"><h2>Smart Farm Mapping</h2>
+<p>Draw a simple field layout using relative positions. This is a local schematic, not a GPS map. Mark observed problems; pins are not AI-confirmed disease locations.</p>
+<form id="map-create"><label>Field name <input name="fieldname" required maxlength="100"></label> <button class="btn">Create field</button></form>
+<p><label>Field <select id="map-fields"></select></label></p>
+<div id="field-map" style="position:relative;width:100%;height:260px;border:2px solid #47875b;border-radius:8px;background-color:#e1efdf;background-image:linear-gradient(#91b997 1px,transparent 1px),linear-gradient(90deg,#91b997 1px,transparent 1px);background-size:10% 10%;cursor:crosshair;overflow:hidden" aria-label="Field grid; use coordinate inputs as an alternative"></div>
+<style>.map-pin{position:absolute;transform:translate(-50%,-50%);background:#a52b23;color:white;border-radius:50%;padding:3px 7px;font-size:12px;pointer-events:none}.map-pin.pending{background:#245ca6}</style>
+<p>Tap the grid to select a position, or enter X and Y percentages below.</p>
+<form id="map-add">
+<p><label>X (%) <input name="x" type="number" min="0" max="100" step="any"></label> <label>Y (%) <input name="y" type="number" min="0" max="100" step="any"></label></p>
+<p><label>Observation <select name="type"><option>Suspected disease</option><option>Pest damage</option><option>Nutrient concern</option><option>Water stress</option><option>Healthy area</option><option>Other</option></select></label></p>
+<p><label>Date <input name="date" type="date" required></label></p>
+<p><label>Notes <textarea name="note" required maxlength="1000"></textarea></label></p>
+<button class="btn" id="map-save" type="submit">Save observation</button></form>
+<p id="map-status" role="status"></p><div id="map-observations"></div><button class="btn ghost" id="map-export" type="button">Export field maps</button></div></section>
+<script defer src="/static/field-map.js"></script>
 </body>
 </html>

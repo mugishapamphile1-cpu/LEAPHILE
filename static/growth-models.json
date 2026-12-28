@@ -1,0 +1,14 @@
+{
+  "beans": {
+    "enabled": false,
+    "threshold": 0.8
+  },
+  "cassava": {
+    "enabled": false,
+    "threshold": 0.8
+  },
+  "maize": {
+    "enabled": false,
+    "threshold": 0.8
+  }
+}

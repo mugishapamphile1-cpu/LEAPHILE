@@ -136,6 +136,9 @@
     if (rec.follow_up_days) {
       html += `<div class="notice info">Suggested follow-up inspection in about ${esc(rec.follow_up_days)} day(s).</div>`;
     }
+    if (rec.diagnosis_label) html += `<div class="notice info"><b>${esc(rec.diagnosis_label)}</b><br>${esc(rec.diagnostic_basis || "")}</div>`;
+    if (rec.soil_test_fields?.length) html += `<h4>Soil information to collect</h4>${list(rec.soil_test_fields)}`;
+    if (rec.sources?.length) html += `<h4>Agricultural sources</h4><ul>${rec.sources.filter(x => typeof x.url === "string" && x.url.startsWith("https://")).map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></li>`).join("")}</ul>`;
     return html;
   }
 

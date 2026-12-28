@@ -38,6 +38,8 @@
       <a href="#sampling" data-icon="field">Sampling Planner</a>
       <a href="#audit" data-icon="file">Farm Audit</a>
       <a href="#scenarios" data-icon="grid">Harvest Scenarios</a>
+      <a href="#forecast" data-icon="grid">Yield Scenarios</a>
+      <a href="#backup" data-icon="file">Local Backup</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -411,5 +413,16 @@
 <p><label>Plants per zone <input name="plants" type="number" min="1" max="20" value="5" required></label></p>
 <button class="btn" type="submit">Generate inspection grid</button></form></div><div class="card" id="sampling-result" role="status"></div></section>
 <script defer src="/static/sampling-planner.js"></script>
+<section class="page" id="page-forecast"><div class="card"><h2>Yield scenarios</h2><p>Use your recorded harvests to explore a range of possible outcomes. This is not a trained forecast.</p>
+<form id="forecast-form"><p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+<p><label>Area (ha) <input name="area" type="number" min="0.001" step="any" required></label></p>
+<p><label>Scenario variation (%) <input name="change" type="number" min="0" max="100" value="20" required></label></p>
+<button class="btn" type="submit">Calculate scenarios</button></form><div id="forecast-result" role="status"></div></div></section>
+<script defer src="/static/yield-scenarios.js"></script>
+<section class="page" id="page-backup"><div class="card"><h2>Local backup and restore</h2><p>Export farm, journal, task, map, treatment and weather records from this browser. This does not include server scan history, models or queued scans. Keep backups private.</p>
+<button class="btn" id="backup-inspect">Inspect records</button> <button class="btn" id="backup-export">Export backup</button>
+<p><label>Backup JSON <input type="file" id="backup-file" accept=".json,application/json"></label></p>
+<button class="btn" id="backup-import">Restore selected backup</button><p id="backup-status" role="status"></p></div></section>
+<script defer src="/static/local-backup.js"></script>
 </body>
 </html>

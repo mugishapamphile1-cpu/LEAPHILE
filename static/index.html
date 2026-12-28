@@ -27,6 +27,7 @@
       <a href="#journal" data-icon="file">Field Journal</a>
       <a href="#farms" data-icon="field">Farm Manager</a>
       <a href="#weather" data-icon="field">Weather Intelligence</a>
+      <a href="#alerts" data-icon="clock">Farm Alert Centre</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -331,5 +332,10 @@
 <button class="btn" id="weather-fetch" type="button">Get 3-day forecast</button>
 </form><div id="weather-result" role="status"></div></div></section>
 <script defer src="/static/weather-intelligence.js"></script>
+<section class="page" id="page-alerts"><div class="card"><h2>Smart Farm Alert Centre</h2>
+<p>Review priorities from recent scans, local farm records and saved weather. Scan alerts are crop-level, not linked to individual fields. Weather may be stale.</p>
+<button class="btn" id="alert-refresh" type="button">Refresh alerts</button>
+<p>Priority review means inspect promptly, not a confirmed diagnosis. Verify conditions before treatment.</p></div><div id="alert-list" role="status"></div></section>
+<script defer src="/static/alert-centre.js"></script>
 </body>
 </html>

@@ -26,6 +26,7 @@
       <a href="#soil" data-icon="leaf">Soil Calculator</a>
       <a href="#journal" data-icon="file">Field Journal</a>
       <a href="#farms" data-icon="field">Farm Manager</a>
+      <a href="#weather" data-icon="field">Weather Intelligence</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -318,5 +319,17 @@
 <script defer src="/static/yield-estimator.js"></script>
 <script defer src="/static/growth-monitor.js"></script>
 <script defer src="/static/growth-ai.js"></script>
+<section class="page" id="page-weather"><div class="card"><h2>Weather Intelligence</h2>
+<p>Enter field observations or request a three-day forecast. Forecast requests send the entered coordinates to Open-Meteo.</p>
+<form id="weather-form">
+<p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+<p><label>Rainfall (mm) <input name="rain" type="number" min="0" max="1000" step="any"></label></p>
+<p><label>Maximum temperature (°C) <input name="temp" type="number" min="-30" max="60" step="any"></label></p>
+<button class="btn" type="submit">Assess observations</button>
+<p><label>Field latitude <input name="lat" type="number" min="-90" max="90" step="any"></label></p>
+<p><label>Field longitude <input name="lon" type="number" min="-180" max="180" step="any"></label></p>
+<button class="btn" id="weather-fetch" type="button">Get 3-day forecast</button>
+</form><div id="weather-result" role="status"></div></div></section>
+<script defer src="/static/weather-intelligence.js"></script>
 </body>
 </html>

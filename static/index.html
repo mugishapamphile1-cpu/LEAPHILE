@@ -30,6 +30,7 @@
       <a href="#alerts" data-icon="clock">Farm Alert Centre</a>
       <a href="#treatments" data-icon="leaf">Treatment Planner</a>
       <a href="#map" data-icon="pin">Field Map</a>
+      <a href="#hotspots" data-icon="pin">Disease Hotspots</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -366,5 +367,7 @@
 <button class="btn" id="map-save" type="submit">Save observation</button></form>
 <p id="map-status" role="status"></p><div id="map-observations"></div><button class="btn ghost" id="map-export" type="button">Export field maps</button></div></section>
 <script defer src="/static/field-map.js"></script>
+<section class="page" id="page-hotspots"><div class="card"><h2>Smart Disease Hotspots</h2><p>Groups nearby suspected disease observations from Field Map using relative grid positions. Three or more linked observations flag a priority inspection zone. This is not a confirmed outbreak or a measure of disease prevalence.</p><button class="btn" id="hotspot-refresh" type="button">Refresh zones</button> <a href="#map">Open Field Map</a></div><div id="hotspot-results" role="status"></div></section>
+<script defer src="/static/hotspots.js"></script>
 </body>
 </html>

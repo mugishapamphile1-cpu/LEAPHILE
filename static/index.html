@@ -34,6 +34,7 @@
       <a href="#tasks" data-icon="clock">Farm Tasks</a>
       <a href="#overview" data-icon="grid">Farm Overview</a>
       <a href="#timeline" data-icon="clock">Crop Growth Timeline</a>
+      <a href="#intelligence" data-icon="grid">Farm Intelligence</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -388,5 +389,7 @@
 <script defer src="/static/farm-overview.js"></script>
 <section class="page" id="page-timeline"><div class="card"><h2>Smart Crop Growth Timeline</h2><p>Review planting dates, observed growth stages and expected harvest dates from Farm Manager. Calendar progress is not a measurement of crop maturity.</p><button class="btn" id="timeline-refresh" type="button">Refresh timeline</button> <a href="#farms">Manage fields</a></div><div id="timeline-results" role="status"></div></section>
 <script defer src="/static/crop-timeline.js"></script>
+<section class="page" id="page-intelligence"><div class="card"><h2>Farm Intelligence</h2><p>Ten analyses of your locally saved records. Yield baselines are historical estimates, not trained predictions. No records are sent to a server by this feature.</p><button class="btn" id="intelligence-refresh" type="button">Refresh analyses</button></div><div id="intelligence-results" role="status"></div></section>
+<script defer src="/static/farm-intelligence.js"></script>
 </body>
 </html>

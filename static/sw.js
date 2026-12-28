@@ -12,6 +12,7 @@ const SHELL = [
   "/static/ai.js",
   "/static/app.js",
   "/static/field.js",
+  "/static/row-sweep.js",
   "/static/disease-centre.js"
 ];
 

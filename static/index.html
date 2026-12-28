@@ -28,6 +28,7 @@
       <a href="#farms" data-icon="field">Farm Manager</a>
       <a href="#weather" data-icon="field">Weather Intelligence</a>
       <a href="#alerts" data-icon="clock">Farm Alert Centre</a>
+      <a href="#treatments" data-icon="leaf">Treatment Planner</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -337,5 +338,17 @@
 <button class="btn" id="alert-refresh" type="button">Refresh alerts</button>
 <p>Priority review means inspect promptly, not a confirmed diagnosis. Verify conditions before treatment.</p></div><div id="alert-list" role="status"></div></section>
 <script defer src="/static/alert-centre.js"></script>
+<section class="page" id="page-treatments"><div class="card"><h2>Smart Plant Treatment Planner</h2>
+<p>Record care plans and follow-up observations on this browser. Confirm disease or pest identity with a local extension officer before treatment. This tool does not prescribe pesticides or fertilizer rates.</p>
+<form id="treatment-form">
+<p><label>Field name <input name="field" required maxlength="100"></label></p>
+<p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+<p><label>Issue <select name="issue"><option>Disease</option><option>Pests</option><option>Moisture</option><option>Nutrition</option><option>Other</option></select></label></p>
+<p><label>Created <input name="created" type="date" required></label></p>
+<p><label>Planned action <textarea name="action" required maxlength="2000"></textarea></label></p>
+<p><label>Follow-up date <input name="follow" type="date"></label></p>
+<button class="btn" type="submit">Save plan</button></form>
+<p id="treatment-status" role="status"></p><button class="btn ghost" id="treatment-export" type="button">Export plans</button></div><div id="treatment-list"></div></section>
+<script defer src="/static/treatment-planner.js"></script>
 </body>
 </html>

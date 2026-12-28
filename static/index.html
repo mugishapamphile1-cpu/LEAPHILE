@@ -219,6 +219,7 @@
   <dialog id="modal"><button class="icon-btn close" id="modal-close" aria-label="Close">✕</button><div id="modal-body"></div></dialog>
   <div id="toast" role="status" hidden></div>
 
+  <script src="/static/offline-queue.js"></script>
   <script src="/static/ai.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/field.js"></script>
@@ -226,7 +227,7 @@
   <script>
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/static/sw.js").catch(error => console.warn("LEAPHILE offline cache unavailable:", error));
+        navigator.serviceWorker.register("/sw.js").catch(error => console.warn("LEAPHILE offline cache unavailable:", error));
       });
     }
     LP.start();

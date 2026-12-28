@@ -15,3 +15,13 @@ Train and evaluate an Ultralytics YOLO object-detection model using its document
 ## Runtime
 
 Install the optional runtime in the same Python environment as LEAPHILE: `py -m pip install ultralytics`. Restart the FastAPI server. The main LEAPHILE requirements remain lightweight when the detector is not used.
+
+## Training with your own labelled images
+
+1. Create `data/row-sweep-dataset/images/train`, `images/val`, `images/test` and matching `labels/train`, `labels/val`, `labels/test` folders. Use YOLO detection label files: one normalized `class_id x_center y_center width height` row per object in each image.
+2. Copy `data/row-sweep-dataset/dataset.yaml.example` to `data/row-sweep-dataset/dataset.yaml` and set class names and dataset paths. Do not mix images from the same burst/session across splits; separate by field/plot and capture session.
+3. Use a Python version supported by PyTorch and Ultralytics (Python 3.12 is a practical baseline), install `py -m pip install ultralytics pyyaml`, then run `py scripts/train_row_sweep.py --epochs 100 --imgsz 960 --batch 8`.
+4. The script trains a small YOLO starter model, copies its best checkpoint to `models/row-sweep/best.pt`, and evaluates a configured held-out `test` split. Keep the test results and dataset provenance with your project records.
+5. Restart LEAPHILE and open **Row-Sweep AI**. The readiness indicator should report that the detector is available.
+
+Start with a small labelled pilot dataset, inspect false positives and missed plants, then expand and retrain. A successful training run does not establish field accuracy; evaluate on new farms/plots and different lighting before relying on counts.

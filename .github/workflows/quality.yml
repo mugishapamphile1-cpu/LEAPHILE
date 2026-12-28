@@ -1,0 +1,20 @@
+name: LEAPHILE quality checks
+
+on:
+  push:
+    branches: [main, leaphile-next-generation]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python source
+        run: python -m compileall -q .
+      - name: Validate crop data and model bundles
+        run: python scripts/validate_project.py

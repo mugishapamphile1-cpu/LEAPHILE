@@ -511,6 +511,19 @@
       $("#banner").textContent = error.message; $("#banner").hidden = false;
     }
     window.addEventListener("hashchange", route);
+    const syncPendingScans = async () => {
+      if (!LP.offlineQueue) return;
+      try {
+        const result = await LP.offlineQueue.sync();
+        if (result.synced) {
+          toast(result.synced + " offline scan(s) synchronized. " + result.remaining + " still pending.", false);
+          await history().catch(fail);
+          await dashboard().catch(fail);
+        }
+      } catch (error) { console.warn("LEAPHILE offline sync:", error); }
+    };
+    window.addEventListener("online", syncPendingScans);
+    syncPendingScans();
     await route();
   }
 

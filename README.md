@@ -177,13 +177,13 @@ The Next Generation branch adds a service worker that caches the application she
 
 - Open LEAPHILE at least once while online so the browser can install the service worker and cache assets.
 - Each crop model must be loaded successfully online at least once on that browser/device before it can be expected to load offline.
-- Scan history, settings, field-report creation, and other API operations still require the FastAPI server and its local SQLite database. This cache does not queue or pretend to save offline writes.
+- API operations require the FastAPI server and its local SQLite database. The later IndexedDB scan queue stores individual scan requests locally while offline; other API operations are not queued.
 - Browser storage can be cleared or evicted. Keep independent backups of `scans.db` and trained model folders.
 - Service workers require localhost or HTTPS. The existing `http://127.0.0.1:8000` development address is supported.
 
 ### Validation
 
-After starting the server, open DevTools → Application → Service Workers and confirm `/static/sw.js` is active. Load each crop model once, then use the browser's offline toggle to confirm the cached app shell and model assets still load. Test API-dependent features separately; they should report that the server is unavailable rather than showing invented results.
+After starting the server, open DevTools → Application → Service Workers and confirm `/sw.js` is active. Load each crop model once, then use the browser's offline toggle to confirm the cached app shell and model assets still load. Test API-dependent features separately; they should report that the server is unavailable rather than showing invented results.
 
 ### Planned engineering phases
 

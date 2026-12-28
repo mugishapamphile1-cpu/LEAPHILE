@@ -25,3 +25,4 @@ jobs:
           node --check static/field.js
           node --check static/offline-queue.js
           node --check static/sw.js
+          node --check static/row-sweep.js

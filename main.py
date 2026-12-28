@@ -606,6 +606,11 @@ def health():
 
 
 # ---------- files ----------
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript", headers={"Service-Worker-Allowed": "/"})
+
+
 @app.get("/")
 def home():
     return FileResponse(STATIC_DIR / "index.html")

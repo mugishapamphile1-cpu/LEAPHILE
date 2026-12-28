@@ -3,8 +3,8 @@
  * API writes remain online-only; this worker never fabricates scan results.
  */
 const CACHE_PREFIX = "leaphile-static-v2";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-timeline-v16";
-const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-timeline-v16";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-intelligence-v17";
+const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-intelligence-v17";
 const SHELL = [
   "/",
   "/static/style.css",
@@ -26,6 +26,7 @@ const SHELL = [
   "/static/task-scheduler.js",
   "/static/farm-overview.js",
   "/static/growth-monitor.js",
+  "/static/farm-intelligence.js",
   "/static/crop-timeline.js",
   "/static/growth-ai.js",
   "/static/growth-models.json"

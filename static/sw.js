@@ -3,8 +3,8 @@
  * API writes remain online-only; this worker never fabricates scan results.
  */
 const CACHE_PREFIX = "leaphile-static-v2";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-weather-v8";
-const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-weather-v8";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-weather-v9";
+const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-weather-v9";
 const SHELL = [
   "/",
   "/static/style.css",
@@ -71,6 +71,9 @@ self.addEventListener("fetch", event => {
     })());
     return;
   }
+
+  // Forecasts must stay network-only; never cache live weather responses.
+  if (url.hostname === "api.open-meteo.com") return;
 
   if (!sameOrigin) {
     // Cache successful CDN script responses after first online use.

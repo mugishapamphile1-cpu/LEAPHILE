@@ -25,6 +25,7 @@
       <a href="#fertilizer" data-icon="leaf">Fertilizer Guide</a>
       <a href="#soil" data-icon="leaf">Soil Calculator</a>
       <a href="#journal" data-icon="file">Field Journal</a>
+      <a href="#farms" data-icon="field">Farm Manager</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -297,5 +298,20 @@
   <div id="journal-list"></div>
 </section>
 <script defer src="/static/field-journal.js"></script>
+<section class="page" id="page-farms">
+<div class="card"><h2>Smart Farm Manager</h2>
+<p>Register fields and track planting and harvests. Records stay in this browser; export a backup before clearing browser data.</p>
+<form id="farm-form">
+<p><label>Field name <input name="name" required maxlength="100"></label></p>
+<p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+<p><label>Area (hectares) <input name="area" type="number" min="0.000001" step="any" required></label></p>
+<p><label>Planting date <input name="planted" type="date"></label></p>
+<p><label>Expected harvest <input name="expected" type="date"></label></p>
+<p><label>Actual harvest <input name="harvest" type="date"></label></p>
+<p><label>Total harvest (kg) <input name="yield" type="number" min="0" step="any"></label></p>
+<button class="btn" type="submit">Save field</button> <button class="btn ghost" type="button" id="farm-cancel">Cancel edit</button>
+</form><p id="farm-status" role="status"></p><button class="btn ghost" id="farm-export" type="button">Export records</button></div>
+<div id="farm-list"></div></section>
+<script defer src="/static/farm-manager.js"></script>
 </body>
 </html>

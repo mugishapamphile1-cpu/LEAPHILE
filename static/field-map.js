@@ -16,7 +16,7 @@
     fields.value=selected;
     const f=a.find(x=>x.id===selected);
     map.replaceChildren();list.replaceChildren();
-    $("#map-add").disabled=!f;
+    $("#map-save").disabled=!f;
     if(!f){list.append(el("p","Create or select a field."));return;}
     (f.observations||[]).forEach((o,i)=>{
       const pin=el("span",String(i+1));pin.className="map-pin";pin.style.left=o.x+"%";pin.style.top=o.y+"%";pin.title=o.type;map.append(pin);

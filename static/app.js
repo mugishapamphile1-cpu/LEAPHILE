@@ -4,7 +4,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const STATUS = { healthy: "Healthy", problem: "Potential problem", uncertain: "Uncertain" };
-  const TITLES = { map: "Field Map", treatments: "Treatment Planner", alerts: "Farm Alert Centre", weather: "Weather Intelligence", dashboard: "Dashboard", scanner: "AI Scanner", webcam: "Live Webcam", field: "Field Scanner",
+  const TITLES = { hotspots: "Disease Hotspots", map: "Field Map", treatments: "Treatment Planner", alerts: "Farm Alert Centre", weather: "Weather Intelligence", dashboard: "Dashboard", scanner: "AI Scanner", webcam: "Live Webcam", field: "Field Scanner",
     diseases: "Disease Centre", history: "Scan History", reports: "Field Reports", fertilizer: "Fertilizer Guide", soil: "Soil Calculator", journal: "Field Journal", farms: "Farm Manager", settings: "Settings" };
 
   const paths = {

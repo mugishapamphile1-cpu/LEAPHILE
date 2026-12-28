@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Compile Python source
         run: python -m compileall -q .
+      - name: Compile Row-Sweep training pipeline
+        run: python -m py_compile scripts/train_row_sweep.py
       - name: Validate crop data and model bundles
         run: python scripts/validate_project.py
       - name: Check JavaScript syntax

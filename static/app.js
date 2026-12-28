@@ -5,7 +5,7 @@
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const STATUS = { healthy: "Healthy", problem: "Potential problem", uncertain: "Uncertain" };
   const TITLES = { dashboard: "Dashboard", scanner: "AI Scanner", webcam: "Live Webcam", field: "Field Scanner",
-    diseases: "Disease Centre", history: "Scan History", reports: "Field Reports", fertilizer: "Fertilizer Guide", soil: "Soil Calculator", journal: "Field Journal", settings: "Settings" };
+    diseases: "Disease Centre", history: "Scan History", reports: "Field Reports", fertilizer: "Fertilizer Guide", soil: "Soil Calculator", journal: "Field Journal", farms: "Farm Manager", settings: "Settings" };
 
   const paths = {
     leaf: "M5 20C5 9 12 4 21 4c0 11-5 16-13 15M5 20c2-5 6-8 10-10",

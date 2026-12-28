@@ -35,6 +35,7 @@
       <a href="#overview" data-icon="grid">Farm Overview</a>
       <a href="#timeline" data-icon="clock">Crop Growth Timeline</a>
       <a href="#intelligence" data-icon="grid">Farm Intelligence</a>
+      <a href="#sampling" data-icon="field">Sampling Planner</a>
       <a href="#audit" data-icon="file">Farm Audit</a>
       <a href="#scenarios" data-icon="grid">Harvest Scenarios</a>
       <a href="#settings" data-icon="gear">Settings</a>
@@ -404,5 +405,11 @@
 <p><label>Total production cost (RWF/ha) <input name="cost" type="number" min="0" step="any" required></label></p>
 <button class="btn" type="submit">Calculate scenario</button></form><div id="scenario-result" role="status"></div></div></section>
 <script defer src="/static/farm-scenarios.js"></script>
+<section class="page" id="page-sampling"><div class="card"><h2>Field sampling planner</h2><p>Plan evenly spaced inspection zones on a rectangular field. Coordinates are relative, not GPS. Adjust for field boundaries and safe access.</p>
+<form id="sampling-form"><p><label>Rows of zones <input name="rows" type="number" min="1" max="10" value="3" required></label></p>
+<p><label>Columns of zones <input name="cols" type="number" min="1" max="10" value="3" required></label></p>
+<p><label>Plants per zone <input name="plants" type="number" min="1" max="20" value="5" required></label></p>
+<button class="btn" type="submit">Generate inspection grid</button></form></div><div class="card" id="sampling-result" role="status"></div></section>
+<script defer src="/static/sampling-planner.js"></script>
 </body>
 </html>

@@ -32,6 +32,7 @@
       <a href="#map" data-icon="pin">Field Map</a>
       <a href="#hotspots" data-icon="pin">Disease Hotspots</a>
       <a href="#tasks" data-icon="clock">Farm Tasks</a>
+      <a href="#overview" data-icon="grid">Farm Overview</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -382,5 +383,7 @@
 <p id="task-status" role="status"></p><button class="btn ghost" id="task-export" type="button">Export tasks</button></div>
 <div id="task-list"></div></section>
 <script defer src="/static/task-scheduler.js"></script>
+<section class="page" id="page-overview"><div class="card"><h2>Smart Farm Overview</h2><p>A summary of records saved on this browser. Open each section for details.</p><button class="btn" id="overview-refresh" type="button">Refresh overview</button></div><div id="overview-results" role="status"></div></section>
+<script defer src="/static/farm-overview.js"></script>
 </body>
 </html>

@@ -35,6 +35,8 @@
       <a href="#overview" data-icon="grid">Farm Overview</a>
       <a href="#timeline" data-icon="clock">Crop Growth Timeline</a>
       <a href="#intelligence" data-icon="grid">Farm Intelligence</a>
+      <a href="#audit" data-icon="file">Farm Audit</a>
+      <a href="#scenarios" data-icon="grid">Harvest Scenarios</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -391,5 +393,16 @@
 <script defer src="/static/crop-timeline.js"></script>
 <section class="page" id="page-intelligence"><div class="card"><h2>Farm Intelligence</h2><p>Ten analyses of your locally saved records. Yield baselines are historical estimates, not trained predictions. No records are sent to a server by this feature.</p><button class="btn" id="intelligence-refresh" type="button">Refresh analyses</button></div><div id="intelligence-results" role="status"></div></section>
 <script defer src="/static/farm-intelligence.js"></script>
+<section class="page" id="page-audit"><div class="card"><h2>Farm Audit: 50 checks</h2><p>Descriptive checks of local records. Counts do not establish crop health or predict yield.</p><button class="btn" id="audit-refresh">Refresh checks</button></div><div id="audit-results" role="status"></div></section>
+<script defer src="/static/farm-audit.js"></script>
+<section class="page" id="page-scenarios"><div class="card"><h2>Harvest and margin scenarios</h2><p>Enter your own assumptions to compare potential outcomes. This is a calculator, not a trained forecast. Costs and prices must use the same currency.</p>
+<form id="scenario-form">
+<p><label>Area (ha) <input name="area" type="number" min="0.001" step="any" required></label></p>
+<p><label>Expected yield (kg/ha) <input name="yield" type="number" min="0" step="any" required></label></p>
+<p><label>Expected loss (%) <input name="loss" type="number" min="0" max="100" step="any" required></label></p>
+<p><label>Sale price (RWF/kg) <input name="price" type="number" min="0" step="any" required></label></p>
+<p><label>Total production cost (RWF/ha) <input name="cost" type="number" min="0" step="any" required></label></p>
+<button class="btn" type="submit">Calculate scenario</button></form><div id="scenario-result" role="status"></div></div></section>
+<script defer src="/static/farm-scenarios.js"></script>
 </body>
 </html>

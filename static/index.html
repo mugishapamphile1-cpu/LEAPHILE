@@ -23,6 +23,7 @@
       <a href="#history" data-icon="clock">Scan History</a>
       <a href="#reports" data-icon="file">Field Reports</a>
       <a href="#fertilizer" data-icon="leaf">Fertilizer Guide</a>
+      <a href="#soil" data-icon="leaf">Soil Calculator</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -257,5 +258,29 @@
     }
     LP.start();
   </script>
+
+<section class="page" id="page-soil">
+  <div class="card">
+    <h2>Soil &amp; Fertilizer Calculator</h2>
+    <p>Calculate product quantities from a locally confirmed application rate. Enter the fertilizer grade printed on the bag.</p>
+    <form id="soil-form">
+      <p><label>Field area <input name="area" type="number" min="0.000001" step="any" required></label>
+      <label>Unit <select name="unit"><option value="ha">Hectares</option><option value="m2">Square metres</option><option value="acre">Acres</option></select></label></p>
+      <p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+      <p><label>Soil pH (optional) <input name="ph" type="number" min="0" max="14" step="any"></label></p>
+      <p><label>Confirmed product rate (kg/ha) <input name="rate" type="number" min="0" step="any" required></label></p>
+      <p><label>Fertilizer <select name="product"><option value="custom">Custom grade</option><option value="urea">Urea 46-0-0</option><option value="dap">DAP 18-46-0</option><option value="npk">NPK 17-17-17</option><option value="mop">MOP 0-0-60</option></select></label></p>
+      <p><label>N % <input name="n" type="number" min="0" max="100" step="any" value="0" required></label>
+      <label>P2O5 % <input name="p" type="number" min="0" max="100" step="any" value="0" required></label>
+      <label>K2O % <input name="k" type="number" min="0" max="100" step="any" value="0" required></label></p>
+      <button class="btn" type="submit">Calculate</button> <button class="btn ghost" type="reset">Reset</button>
+    </form>
+    <div id="soil-result" role="status"></div>
+    <p>Use soil test results and local agronomic advice to establish the rate. This tool calculates quantities; it does not prescribe fertilizer or lime rates.</p>
+    <p><a href="https://rwasis.rab.gov.rw/" target="_blank" rel="noopener">RwaSIS soil information</a> · <a href="https://www.rab.gov.rw/1-1/news/banana-program-1" target="_blank" rel="noopener">RAB soil laboratory</a></p>
+  </div>
+</section>
+<script defer src="/static/soil-calculator.js"></script>
+
 </body>
 </html>

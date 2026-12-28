@@ -33,6 +33,7 @@
       <a href="#hotspots" data-icon="pin">Disease Hotspots</a>
       <a href="#tasks" data-icon="clock">Farm Tasks</a>
       <a href="#overview" data-icon="grid">Farm Overview</a>
+      <a href="#timeline" data-icon="clock">Crop Growth Timeline</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -385,5 +386,7 @@
 <script defer src="/static/task-scheduler.js"></script>
 <section class="page" id="page-overview"><div class="card"><h2>Smart Farm Overview</h2><p>A summary of records saved on this browser. Open each section for details.</p><button class="btn" id="overview-refresh" type="button">Refresh overview</button></div><div id="overview-results" role="status"></div></section>
 <script defer src="/static/farm-overview.js"></script>
+<section class="page" id="page-timeline"><div class="card"><h2>Smart Crop Growth Timeline</h2><p>Review planting dates, observed growth stages and expected harvest dates from Farm Manager. Calendar progress is not a measurement of crop maturity.</p><button class="btn" id="timeline-refresh" type="button">Refresh timeline</button> <a href="#farms">Manage fields</a></div><div id="timeline-results" role="status"></div></section>
+<script defer src="/static/crop-timeline.js"></script>
 </body>
 </html>

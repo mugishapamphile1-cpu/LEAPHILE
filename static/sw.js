@@ -3,8 +3,8 @@
  * API writes remain online-only; this worker never fabricates scan results.
  */
 const CACHE_PREFIX = "leaphile-static-v2";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-journal-v2";
-const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-journal-v2";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-farm-v3";
+const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-farm-v3";
 const SHELL = [
   "/",
   "/static/style.css",
@@ -15,7 +15,8 @@ const SHELL = [
   "/static/row-sweep.js",
   "/static/disease-centre.js",
   "/static/soil-calculator.js",
-  "/static/field-journal.js"
+  "/static/field-journal.js",
+  "/static/farm-manager.js"
 ];
 
 self.addEventListener("install", event => {

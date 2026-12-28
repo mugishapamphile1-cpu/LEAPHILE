@@ -3,8 +3,8 @@
  * API writes remain online-only; this worker never fabricates scan results.
  */
 const CACHE_PREFIX = "leaphile-static-v2";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-growth-ai-v5";
-const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-growth-ai-v5";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-growth-tracking-v6";
+const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-growth-tracking-v6";
 const SHELL = [
   "/",
   "/static/style.css",

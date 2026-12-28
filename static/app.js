@@ -151,7 +151,24 @@
         resultEl.innerHTML = resultHTML(result);
         message(statusEl, "Saved to scan history.", "ok");
       } catch (error) {
-        message(statusEl, `Analyzed, but not saved: ${error.message}`, "error");
+        const serverUnavailable = !navigator.onLine || error.message.includes("Cannot reach the LEAPHILE server");
+        if (serverUnavailable && LP.offlineQueue) {
+          try {
+            await LP.offlineQueue.enqueue(body);
+            const ranked = [...body.predictions].sort((a, b) => b.probability - a.probability);
+            const top = ranked[0];
+            resultEl.innerHTML = `<div class="result-head">${badge("uncertain")}<h2>${esc(top.label)}</h2>
+              <p class="confidence">${(top.probability * 100).toFixed(1)}% <small>model confidence; awaiting server validation</small></p></div>
+              <h3>All class probabilities</h3>${bars(ranked)}
+              <div class="notice warn">Saved on this device only. Pending upload to LEAPHILE server; it is not yet in Scan History.</div>`;
+            message(statusEl, "Offline scan stored safely on this device. It will sync when the server is reachable.", "ok");
+            return;
+          } catch (queueError) {
+            message(statusEl, "Analyzed, but local queue failed: " + queueError.message, "error");
+          }
+        } else {
+          message(statusEl, "Analyzed, but not saved: " + error.message, "error");
+        }
         resultEl.innerHTML = `<p class="empty">The result was not saved.</p><button class="btn">Try saving again</button>`;
         $("button", resultEl).onclick = save;
       }

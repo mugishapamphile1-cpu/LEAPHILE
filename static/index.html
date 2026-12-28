@@ -39,6 +39,7 @@
       <a href="#audit" data-icon="file">Farm Audit</a>
       <a href="#scenarios" data-icon="grid">Harvest Scenarios</a>
       <a href="#forecast" data-icon="grid">Yield Scenarios</a>
+      <a href="#survey" data-icon="field">Survey Analysis</a>
       <a href="#backup" data-icon="file">Local Backup</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
@@ -424,5 +425,8 @@
 <p><label>Backup JSON <input type="file" id="backup-file" accept=".json,application/json"></label></p>
 <button class="btn" id="backup-import">Restore selected backup</button><p id="backup-status" role="status"></p></div></section>
 <script defer src="/static/local-backup.js"></script>
+<section class="page" id="page-survey"><div class="card"><h2>Field survey analysis</h2><p>Enter counts from a representative inspection. Count each plant once using a consistent definition of affected.</p>
+<form id="survey-form"><p><label>Plants inspected <input name="sample" type="number" min="1" max="1000000" required></label></p><p><label>Plants with observed symptoms <input name="affected" type="number" min="0" max="1000000" required></label></p><button class="btn" type="submit">Analyze survey</button></form><div id="survey-result" role="status"></div></div></section>
+<script defer src="/static/survey-analysis.js"></script>
 </body>
 </html>

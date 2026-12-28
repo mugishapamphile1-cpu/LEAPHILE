@@ -8,6 +8,7 @@ const RUNTIME_CACHE = CACHE_PREFIX + "-runtime";
 const SHELL = [
   "/",
   "/static/style.css",
+  "/static/offline-queue.js",
   "/static/ai.js",
   "/static/app.js",
   "/static/field.js",

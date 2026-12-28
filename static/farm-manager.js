@@ -6,7 +6,7 @@
  function save(a){localStorage.setItem(key,JSON.stringify(a));}
  const stages={Beans:["Emergence","Vegetative growth","Flowering","Pod development","Maturity"],Cassava:["Establishment","Vegetative growth","Storage root bulking","Harvest readiness"],Maize:["Emergence","Vegetative growth","Tasseling and silking","Grain filling","Maturity"],Other:["Establishment","Vegetative growth","Flowering","Fruit or seed development","Maturity"]};
  const actions={"Emergence":"Check establishment and soil moisture.","Establishment":"Check survival and drainage.","Vegetative growth":"Monitor weeds, moisture and leaf health.","Flowering":"Monitor moisture stress and flower damage.","Tasseling and silking":"Monitor moisture stress and pollination.","Pod development":"Monitor pod health and moisture.","Storage root bulking":"Check drainage and pest damage; roots need separate assessment.","Grain filling":"Monitor crop health and moisture.","Fruit or seed development":"Monitor developing produce and moisture.","Maturity":"Verify crop maturity before harvest.","Harvest readiness":"Verify root maturity with a local extension worker."};
- function day(s){return /^\\d{4}-\\d{2}-\\d{2}$/.test(s||"")?Date.parse(s+"T00:00:00Z"):NaN;}
+ function day(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||"")?Date.parse(s+"T00:00:00Z"):NaN;}
  function today(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());}
  function growthSummary(v){
  const age=Math.floor((today()-day(v.planted))/86400000), remaining=Math.ceil((day(v.expected)-today())/86400000);

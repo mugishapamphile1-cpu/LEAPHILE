@@ -42,6 +42,34 @@
   }
 
   const state = { crops: [], settings: {}, picked: {} };
+  async function refreshOfflineQueueStatus() {
+    const el = $("#offline-queue-status");
+    if (!el || !LP.offlineQueue) return;
+    try {
+      const pending = await LP.offlineQueue.list();
+      el.hidden = pending.length === 0;
+      if (!pending.length) { el.innerHTML = ""; return; }
+      el.innerHTML = `<b>${pending.length} scan(s) waiting to synchronize.</b> These are stored on this device and are not yet in server Scan History. <button class="btn ghost" id="offline-retry" type="button">Retry sync</button>`;
+      $("#offline-retry", el).addEventListener("click", async () => {
+        const button = $("#offline-retry", el);
+        button.disabled = true;
+        button.textContent = "Synchronizing…";
+        try {
+          const result = await LP.offlineQueue.sync();
+          if (result.synced) {
+            toast(result.synced + " offline scan(s) synchronized.", false);
+            await history().catch(fail);
+            await dashboard().catch(fail);
+          }
+        } catch (error) { console.warn("LEAPHILE offline sync:", error); }
+        await refreshOfflineQueueStatus();
+      });
+    } catch (error) {
+      el.hidden = false;
+      el.textContent = "Offline scan storage could not be checked: " + error.message;
+    }
+  }
+
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
@@ -151,7 +179,25 @@
         resultEl.innerHTML = resultHTML(result);
         message(statusEl, "Saved to scan history.", "ok");
       } catch (error) {
-        message(statusEl, `Analyzed, but not saved: ${error.message}`, "error");
+        const serverUnavailable = !navigator.onLine || error.message.includes("Cannot reach the LEAPHILE server");
+        if (serverUnavailable && LP.offlineQueue) {
+          try {
+            await LP.offlineQueue.enqueue(body);
+            await refreshOfflineQueueStatus();
+            const ranked = [...body.predictions].sort((a, b) => b.probability - a.probability);
+            const top = ranked[0];
+            resultEl.innerHTML = `<div class="result-head">${badge("uncertain")}<h2>${esc(top.label)}</h2>
+              <p class="confidence">${(top.probability * 100).toFixed(1)}% <small>model confidence; awaiting server validation</small></p></div>
+              <h3>All class probabilities</h3>${bars(ranked)}
+              <div class="notice warn">Saved on this device only. Pending upload to LEAPHILE server; it is not yet in Scan History.</div>`;
+            message(statusEl, "Offline scan stored safely on this device. It will sync when the server is reachable.", "ok");
+            return;
+          } catch (queueError) {
+            message(statusEl, "Analyzed, but local queue failed: " + queueError.message, "error");
+          }
+        } else {
+          message(statusEl, "Analyzed, but not saved: " + error.message, "error");
+        }
         resultEl.innerHTML = `<p class="empty">The result was not saved.</p><button class="btn">Try saving again</button>`;
         $("button", resultEl).onclick = save;
       }
@@ -494,6 +540,20 @@
       $("#banner").textContent = error.message; $("#banner").hidden = false;
     }
     window.addEventListener("hashchange", route);
+    const syncPendingScans = async () => {
+      if (!LP.offlineQueue) return;
+      try {
+        const result = await LP.offlineQueue.sync();
+        if (result.synced) {
+          toast(result.synced + " offline scan(s) synchronized. " + result.remaining + " still pending.", false);
+          await history().catch(fail);
+          await dashboard().catch(fail);
+        }
+        await refreshOfflineQueueStatus();
+      } catch (error) { console.warn("LEAPHILE offline sync:", error); }
+    };
+    window.addEventListener("online", syncPendingScans);
+    syncPendingScans();
     await route();
   }
 

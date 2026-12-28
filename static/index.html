@@ -18,6 +18,7 @@
       <a href="#scanner" data-icon="scan">AI Scanner</a>
       <a href="#webcam" data-icon="camera">Live Webcam</a>
       <a href="#field" data-icon="field">Field Scanner</a>
+      <a href="#row-sweep" data-icon="scan">Row-Sweep AI</a>
       <a href="#diseases" data-icon="book">Disease Centre</a>
       <a href="#history" data-icon="clock">Scan History</a>
       <a href="#reports" data-icon="file">Field Reports</a>
@@ -36,6 +37,7 @@
       <button class="btn" data-go="scanner" data-icon="scan">Quick scan</button>
     </header>
     <div id="banner" class="notice error" hidden></div>
+    <div id="offline-queue-status" class="notice warn" role="status" hidden></div>
 
     <!-- DASHBOARD -->
     <section class="page" id="page-dashboard">
@@ -150,6 +152,28 @@
       <div id="f-summary"></div>
     </section>
 
+    <!-- ROW-SWEEP OBJECT DETECTION -->
+    <section class="page" id="page-row-sweep">
+      <div class="notice warn">Experimental object detection. A trained detector is required. It estimates visible objects in one field photo; it does not diagnose disease or guarantee a count of every plant.</div>
+      <div class="columns">
+        <div class="card">
+          <h2>Whole-row image analysis</h2>
+          <p>Upload a clear image of a crop row or field. Keep plants visible and avoid severe blur or obstruction.</p>
+          <label class="dropzone" id="row-sweep-drop">
+            <input type="file" id="row-sweep-file" accept="image/jpeg,image/png,image/webp">
+            <span data-icon="upload"></span><strong>Select a field image</strong><small>JPEG, PNG or WebP · maximum 12 MB</small>
+          </label>
+          <img id="row-sweep-preview" class="preview" alt="Selected field image" hidden>
+          <label class="field">Detection sensitivity <select id="row-sweep-confidence"><option value="0.25">Higher sensitivity</option><option value="0.35" selected>Balanced</option><option value="0.5">Higher confidence</option></select></label>
+          <div id="row-sweep-status" role="status"></div>
+          <button class="btn" id="row-sweep-analyze" disabled>Analyze field image</button>
+        </div>
+        <div class="card"><h2>Detector readiness</h2><div id="row-sweep-model-status" class="notice">Checking detector…</div>
+          <p><b>Required model:</b> <code>models/row-sweep/best.pt</code></p>
+          <p>The detector must be trained and independently tested on representative labelled field images before its counts can be used for planning.</p></div>
+      </div>
+      <div class="card" id="row-sweep-results"><p class="empty">Field detection results will appear here when a trained model is available.</p></div>
+    </section>
     <!-- DISEASE CENTRE -->
     <section class="page" id="page-diseases">
       <div class="filters">
@@ -219,10 +243,19 @@
   <dialog id="modal"><button class="icon-btn close" id="modal-close" aria-label="Close">✕</button><div id="modal-body"></div></dialog>
   <div id="toast" role="status" hidden></div>
 
+  <script src="/static/offline-queue.js"></script>
   <script src="/static/ai.js"></script>
   <script src="/static/app.js"></script>
   <script src="/static/field.js"></script>
   <script src="/static/disease-centre.js"></script>
-  <script>LP.start();</script>
+  <script src="/static/row-sweep.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(error => console.warn("LEAPHILE offline cache unavailable:", error));
+      });
+    }
+    LP.start();
+  </script>
 </body>
 </html>

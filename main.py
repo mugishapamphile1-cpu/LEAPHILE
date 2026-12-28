@@ -6,7 +6,7 @@ from collections import Counter
 from datetime import date
 from typing import Dict, List, Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -605,7 +605,75 @@ def health():
     return {"status": "ok", "version": "3.0", "name": "LEAPHILE Ultimate"}
 
 
+
+# Optional row-sweep detector. A separately trained detector is required.
+ROW_SWEEP_MODEL = MODELS_DIR / 'row-sweep' / 'best.pt'
+ROW_SWEEP_MAX_BYTES = 12 * 1024 * 1024
+_row_sweep_model = None
+_row_sweep_model_mtime = None
+
+def row_sweep_status():
+    if not ROW_SWEEP_MODEL.is_file():
+        return {'ready': False, 'reason': 'No trained row-sweep detector found.', 'model_path': 'models/row-sweep/best.pt'}
+    try:
+        import importlib.util
+        if importlib.util.find_spec('ultralytics') is None:
+            return {'ready': False, 'reason': 'The optional Ultralytics runtime is not installed.', 'model_path': 'models/row-sweep/best.pt'}
+    except (ImportError, ValueError):
+        return {'ready': False, 'reason': 'The optional detector runtime could not be checked.', 'model_path': 'models/row-sweep/best.pt'}
+    return {'ready': True, 'reason': 'Detector weights and runtime are present.', 'model_path': 'models/row-sweep/best.pt'}
+
+@app.get('/api/row-sweep/status')
+def get_row_sweep_status():
+    return row_sweep_status()
+
+@app.post('/api/row-sweep/analyze')
+async def analyze_row_sweep(image: UploadFile = File(...), confidence: float = Query(default=0.35, ge=0.15, le=0.95)):
+    global _row_sweep_model, _row_sweep_model_mtime
+    status = row_sweep_status()
+    if not status['ready']:
+        raise HTTPException(503, status['reason'] + ' Install a trained detector at models/row-sweep/best.pt before analysis.')
+    if image.content_type not in ('image/jpeg', 'image/png', 'image/webp'):
+        raise HTTPException(415, 'Upload a JPEG, PNG or WebP field image.')
+    raw = await image.read(ROW_SWEEP_MAX_BYTES + 1)
+    if len(raw) > ROW_SWEEP_MAX_BYTES:
+        raise HTTPException(413, 'Image is too large. Maximum upload size is 12 MB.')
+    try:
+        from PIL import Image, ImageOps
+        picture = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
+        picture.load()
+    except Exception as exc:
+        raise HTTPException(422, 'The uploaded file is not a valid supported image.') from exc
+    if picture.width < 320 or picture.height < 240:
+        raise HTTPException(422, 'Use a field image at least 320 x 240 pixels.')
+    try:
+        from ultralytics import YOLO
+        modified = ROW_SWEEP_MODEL.stat().st_mtime
+        if _row_sweep_model is None or _row_sweep_model_mtime != modified:
+            _row_sweep_model = YOLO(str(ROW_SWEEP_MODEL))
+            _row_sweep_model_mtime = modified
+        prediction = _row_sweep_model.predict(source=picture, conf=confidence, verbose=False, max_det=1000)[0]
+        names = prediction.names
+        detections = []
+        for box in prediction.boxes:
+            xyxy = [round(float(v), 2) for v in box.xyxy[0].tolist()]
+            class_id = int(box.cls[0].item())
+            label = names.get(class_id, str(class_id)) if isinstance(names, dict) else names[class_id]
+            detections.append({'class_id': class_id, 'label': str(label), 'confidence': round(float(box.conf[0].item()), 4), 'box': xyxy})
+    except Exception as exc:
+        raise HTTPException(500, 'The row-sweep detector could not process this image. Check the model and server log.') from exc
+    counts = Counter(item['label'] for item in detections)
+    return {'width': picture.width, 'height': picture.height, 'total_detections': len(detections),
+            'counts': [{'label': label, 'count': count} for label, count in counts.most_common()],
+            'detections': detections,
+            'warning': 'Object detections are estimates, not confirmed plant counts or disease diagnoses. Verify in the field.'}
+
 # ---------- files ----------
+@app.get("/sw.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript", headers={"Service-Worker-Allowed": "/"})
+
+
 @app.get("/")
 def home():
     return FileResponse(STATIC_DIR / "index.html")

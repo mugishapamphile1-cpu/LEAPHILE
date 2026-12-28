@@ -193,3 +193,11 @@ After starting the server, open DevTools → Application → Service Workers and
 4. A separately trained object-detection model for multi-plant/row-sweep imagery. The current Teachable Machine classifiers are single-image classifiers and cannot reliably locate/count individual plants in a wide field image.
 5. Agronomy content review, provenance, and expanded crop-specific disease profiles.
 
+
+### Offline scan queue (Next Generation)
+
+When the browser has already cached the LEAPHILE shell, AI libraries and a crop model, it can run the browser-side leaf classifier without a live connection. If the API cannot be reached after inference, the scan request is stored in browser IndexedDB and clearly labelled **pending synchronization**. When the connection returns, LEAPHILE retries the pending requests and removes each only after the server confirms success. Pending scans are not shown as saved in server Scan History until that confirmation arrives.
+
+The queue is local to that browser profile and device. Do not clear site data before pending scans synchronize. Server-side field reports, settings and other API operations remain online-only. A queued scan rejected by server validation remains in local storage and needs investigation rather than being silently discarded.
+
+The service worker is exposed at `/sw.js` so it can control the full application scope, not only `/static/`.

@@ -23,6 +23,15 @@
  window.LPGrowth={render(crop){
  const name=Object.keys(stages).find(k=>k.toLowerCase()===String(crop).toLowerCase())||"Other";
  return `<div class="card growth-assessment"><h3>Growth level &amp; next actions</h3><p>The leaf disease model does not identify growth stage. Select the stage you observe in the field for guidance.</p><label>Observed growth stage <select class="growth-stage"><option value="">Select stage</option>${stages[name].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")}</select></label><div class="growth-advice" role="status"></div></div>`;
+ },showPrediction(root, result){
+ const out=root.querySelector(".growth-assessment");
+ if(!out)return;
+ const p=document.createElement("p");
+ p.className="notice warn";
+ p.textContent=result.uncertain
+ ? "Growth AI is uncertain. Select the observed stage to receive guidance."
+ : "Growth AI suggestion: "+result.label+" ("+(result.confidence*100).toFixed(1)+"% model confidence). Verify in the field and select the observed stage.";
+ out.prepend(p);
  },bind(root){
  const select=root.querySelector(".growth-stage");if(!select)return;
  select.onchange=()=>{const out=root.querySelector(".growth-advice");out.textContent=select.value?(advice[select.value]||"Monitor crop health and consult local extension advice.")+" This is general guidance, not a confirmed diagnosis.":"";};

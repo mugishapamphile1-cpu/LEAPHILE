@@ -18,3 +18,10 @@ jobs:
         run: python -m compileall -q .
       - name: Validate crop data and model bundles
         run: python scripts/validate_project.py
+      - name: Check JavaScript syntax
+        run: |
+          node --check static/app.js
+          node --check static/ai.js
+          node --check static/field.js
+          node --check static/offline-queue.js
+          node --check static/sw.js

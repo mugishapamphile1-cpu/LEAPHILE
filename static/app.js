@@ -176,6 +176,15 @@
       resultEl.innerHTML = `<p class="empty">No result.</p>`;
       return message(statusEl, error.message, "error");
     }
+    let growth = null;
+    if (window.LPGrowthAI) {
+      try { growth = await LPGrowthAI.predict(crop, canvas); }
+      catch (error) { console.warn("Growth model unavailable:", error); }
+    }
+    const showGrowth = () => {
+      showGrowth();
+      if (growth && window.LPGrowth) LPGrowth.showPrediction(resultEl, growth);
+    };
     const save = async () => {
       try {
         const result = await api("/api/scans", { method: "POST", body });
@@ -194,7 +203,7 @@
               <p class="confidence">${(top.probability * 100).toFixed(1)}% <small>model confidence; awaiting server validation</small></p></div>
               <h3>All class probabilities</h3>${bars(ranked)}
               <div class="notice warn">Saved on this device only. Pending upload to LEAPHILE server; it is not yet in Scan History.</div>`;
-            if (window.LPGrowth) { resultEl.insertAdjacentHTML("beforeend", LPGrowth.render(crop)); LPGrowth.bind(resultEl); }
+            if (window.LPGrowth) { resultEl.insertAdjacentHTML("beforeend", LPGrowth.render(crop)); showGrowth(); }
             message(statusEl, "Offline scan stored safely on this device. It will sync when the server is reachable.", "ok");
             return;
           } catch (queueError) {

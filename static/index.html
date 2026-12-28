@@ -24,6 +24,7 @@
       <a href="#reports" data-icon="file">Field Reports</a>
       <a href="#fertilizer" data-icon="leaf">Fertilizer Guide</a>
       <a href="#soil" data-icon="leaf">Soil Calculator</a>
+      <a href="#journal" data-icon="file">Field Journal</a>
       <a href="#settings" data-icon="gear">Settings</a>
     </nav>
     <p class="side-note">AI results are a screening aid, not a confirmed diagnosis.</p>
@@ -282,5 +283,19 @@
 </section>
 <script defer src="/static/soil-calculator.js"></script>
 
+<section class="page" id="page-journal">
+  <div class="card"><h2>Field Journal</h2>
+  <p>Record field observations on this browser. Entries are not synchronized to the server. Export a backup before clearing browser data.</p>
+  <form id="journal-form">
+    <p><label>Field name <input name="field" required maxlength="100"></label></p>
+    <p><label>Date <input name="date" type="date" required></label></p>
+    <p><label>Crop <select name="crop"><option>Beans</option><option>Cassava</option><option>Maize</option><option>Other</option></select></label></p>
+    <p><label>Observations <textarea name="notes" required maxlength="4000" rows="4"></textarea></label></p>
+    <button class="btn" type="submit">Save observation</button>
+  </form><p id="journal-status" role="status"></p>
+  <button class="btn ghost" id="journal-export" type="button">Export journal JSON</button></div>
+  <div id="journal-list"></div>
+</section>
+<script defer src="/static/field-journal.js"></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
  * API writes remain online-only; this worker never fabricates scan results.
  */
 const CACHE_PREFIX = "leaphile-static-v2";
-const SHELL_CACHE = CACHE_PREFIX + "-shell-growth-v4";
-const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-growth-v4";
+const SHELL_CACHE = CACHE_PREFIX + "-shell-growth-ai-v5";
+const RUNTIME_CACHE = CACHE_PREFIX + "-runtime-growth-ai-v5";
 const SHELL = [
   "/",
   "/static/style.css",
@@ -17,7 +17,9 @@ const SHELL = [
   "/static/soil-calculator.js",
   "/static/field-journal.js",
   "/static/farm-manager.js",
-  "/static/growth-monitor.js"
+  "/static/growth-monitor.js",
+  "/static/growth-ai.js",
+  "/static/growth-models.json"
 ];
 
 self.addEventListener("install", event => {

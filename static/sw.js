@@ -2,7 +2,7 @@
  * The first successful online visit downloads the shell and model assets.
  * API writes remain online-only; this worker never fabricates scan results.
  */
-const CACHE_PREFIX = "leaphile-static-v1";
+const CACHE_PREFIX = "leaphile-static-v2";
 const SHELL_CACHE = CACHE_PREFIX + "-shell";
 const RUNTIME_CACHE = CACHE_PREFIX + "-runtime";
 const SHELL = [

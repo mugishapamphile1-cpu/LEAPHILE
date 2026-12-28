@@ -185,18 +185,18 @@ The Next Generation branch adds a service worker that caches the application she
 
 After starting the server, open DevTools → Application → Service Workers and confirm `/sw.js` is active. Load each crop model once, then use the browser's offline toggle to confirm the cached app shell and model assets still load. Test API-dependent features separately; they should report that the server is unavailable rather than showing invented results.
 
-### Planned engineering phases
+### Engineering roadmap
 
-1. Offline shell and model/CDN asset caching (implemented in this branch).
-2. Automated backend/data validation and model-manifest integrity checks.
-3. IndexedDB-backed offline scan queue with explicit pending/synced states and conflict-safe synchronization.
-4. A separately trained object-detection model for multi-plant/row-sweep imagery. The current Teachable Machine classifiers are single-image classifiers and cannot reliably locate/count individual plants in a wide field image.
-5. Agronomy content review, provenance, and expanded crop-specific disease profiles.
+1. Offline shell and model/CDN asset caching — implemented.
+2. Automated backend, disease-data, model-manifest and JavaScript syntax validation — implemented in GitHub Actions.
+3. IndexedDB-backed offline scan queue — implemented for individual leaf scans, with visible pending count and manual retry; queued items are removed only after the server confirms acceptance.
+4. Multi-plant / row-sweep object detection — not yet implemented. This requires a separately trained detector and representative labelled field images; the current Teachable Machine classifiers cannot locate or count plants in a wide field image.
+5. Agronomy content review, provenance, and expanded crop-specific disease profiles — ongoing work.
 
 
 ### Offline scan queue (Next Generation)
 
-When the browser has already cached the LEAPHILE shell, AI libraries and a crop model, it can run the browser-side leaf classifier without a live connection. If the API cannot be reached after inference, the scan request is stored in browser IndexedDB and clearly labelled **pending synchronization**. When the connection returns, LEAPHILE retries the pending requests and removes each only after the server confirms success. Pending scans are not shown as saved in server Scan History until that confirmation arrives.
+When the browser has already cached the LEAPHILE shell, AI libraries and a crop model, it can run the browser-side leaf classifier without a live connection. If the API cannot be reached after inference, the scan request is stored in browser IndexedDB and clearly labelled **pending synchronization**. A persistent status area shows the number of pending scans and provides a manual **Retry sync** action. LEAPHILE also retries when connectivity returns and removes each item only after the server confirms success. Pending scans are not shown as saved in server Scan History until that confirmation arrives.
 
 The queue is local to that browser profile and device. Do not clear site data before pending scans synchronize. Server-side field reports, settings and other API operations remain online-only. A queued scan rejected by server validation remains in local storage and needs investigation rather than being silently discarded.
 
